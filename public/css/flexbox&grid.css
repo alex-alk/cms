@@ -1,0 +1,18 @@
+.flex-col {
+  flex-direction: column;
+}
+.grid-rows {
+  grid-template-rows: var(--grid-rows);
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.flex-1 {
+  flex: 1;
+}

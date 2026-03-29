@@ -1,0 +1,64 @@
+.ml {
+  margin-left: calc(var(--ml, 0) * var(--spacing));
+}
+@media (max-width: 1300px) {
+  .sm\:ml-- {
+    margin-left: calc(var(--sm-ml) * var(--spacing));
+  }
+}
+
+.m {
+  margin: calc(var(--m, 0) * var(--spacing));
+}
+
+.mb {
+  margin-bottom: calc(var(--mb, 0) * var(--spacing));
+}
+.mr {
+  margin-right: calc(var(--mr, 0) * var(--spacing));
+}
+.mt {
+  margin-top: calc(var(--mt, 0) * var(--spacing));
+}
+.my {
+  margin-top: calc(var(--my, 0) * var(--spacing));
+  margin-bottom: calc(var(--my, 0) * var(--spacing));
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.p {
+  padding: calc(var(--p) * var(--spacing));
+}
+.pb {
+  padding-bottom: calc(var(--pb, 0) * var(--spacing));
+}
+.pl {
+  padding-left: calc(var(--pl, 0) * var(--spacing));
+}
+.pr {
+  padding-right: calc(var(--pr, 0) * var(--spacing));
+}
+.px {
+  padding-left: calc(var(--px, 0) * var(--spacing));
+  padding-right: calc(var(--px, 0) * var(--spacing));
+}
+.ps {
+  padding-inline-start: calc(var(--ps, 0) * var(--spacing));
+}
+.pt {
+  padding-top: calc(var(--pt) * var(--spacing));
+}
+.py {
+  padding-top: calc(var(--py, 0) * var(--spacing));
+  padding-bottom: calc(var(--py, 0) * var(--spacing));
+}
+
+@media (width >= 40rem) {
+  .sm\:py {
+    padding-top: calc(var(--sm-py) * var(--spacing));
+    padding-bottom: calc(var(--sm-py) * var(--spacing));
+  }
+}

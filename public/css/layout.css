@@ -1,0 +1,39 @@
+.absolute {
+  position: absolute;
+}
+.block {
+  display: block;
+}
+.fixed {
+  position: fixed;
+}
+.grid {
+  display: grid;
+}
+.inline-block {
+  display: inline-block;
+}
+.overflow-auto {
+  overflow: auto;
+}
+.flex {
+  display: flex;
+}
+.float-right {
+  float: right;
+}
+.inline-flex {
+  display: inline-flex;
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.right {
+  right: calc(var(--right, 0) * var(--spacing));
+}
+.top {
+  top: calc(var(--top, 0) * var(--spacing));
+}
+.left {
+  left: calc(var(--left, 0) * var(--spacing));
+}

@@ -1,0 +1,9 @@
+.border-none {
+  border-style: none;
+}
+.border-t-color {
+  border-top-color: var(--border-t-color);
+}
+.border-t-width {
+  border-top-width: calc(var(--border-top-width, 1) * 1px);
+}

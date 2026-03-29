@@ -1,0 +1,21 @@
+.h {
+  height: calc(var(--h) * var(--spacing));
+}
+.h-full {
+  height: 100%;
+}
+.h-auto {
+  height: auto;
+}
+.w {
+  width: calc(var(--w) * var(--spacing));
+}
+.max-w {
+  max-width: calc(var(--max-w) * var(--spacing));
+}
+.max-w-full {
+  max-width: 100%;
+}
+.w-full {
+  width: 100%;
+}

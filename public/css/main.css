@@ -1,0 +1,37 @@
+:root {
+  --spacing: 0.25rem;
+  --color-primary: #727cf5;
+  --color-primary-hover: #6973e3;
+  --color-secondary: #6c757d;
+  --color-secondary-hover: #646c74;
+  --color-danger: #fa5c7c;
+  --color-danger-hover: #e75573;
+}
+
+
+
+@font-face {
+  font-family: "Nunito";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 200 1000;
+  src: url("../fonts/nunito.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-display: swap;
+  font-style: italic;
+  font-weight: 200 1000;
+  src: url("../fonts/nunito-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: 'Material Design Icons';
+  src: url('../fonts/md.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+.background {
+  background-color: rgb(245, 246, 248);
+}
