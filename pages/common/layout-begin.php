@@ -52,30 +52,24 @@
     </header>
     <?php require 'menu.php' ?>
     <div class="ml" style="--ml: 65">
-        <div class="my px font-size color" style="--my: 7; --px: 6; --font-size: 0.9; --color: #4c4c5c">
+        <div class="my px font-size color" style="--my: 7; --px: 6; --font-size: 0.9rem; --color: #4c4c5c">
             <div class="float-right">
                 <ol class="flex">
-                    <li v-if="bitem1" class="pr breadcrumb-item" style="--pr: 2">
-                        <span>Geography</span>
-                    </li>
+                    <?php foreach ($breadcrumbs as $k => $item): ?>
 
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="16px" fill="#1f1f1f">
-                        <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z" />
-                    </svg>
+                        <li class="breadcrumb-item">
+                            <span class="pr pl" style="--pl: 2; <?php if (count($breadcrumbs) > $k + 1): ?>--pr: 2;<?php endif ?> "><?php echo htmlspecialchars($item) ?></span>
+                        </li>
 
-                    <li v-if="bitem2" class="pr pl breadcrumb-item" style="--pr: 2; --pl: 2">
-                        <span>Catalog</span>
-                    </li>
+                        <?php if (count($breadcrumbs) > $k + 1): ?>
+                            <svg style="width: 1em;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#1f1f1f">
+                                <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
+                            </svg>
+                        <?php endif ?>
 
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="16px" fill="#1f1f1f">
-                        <path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z" />
-                    </svg>
-
-                    <li>
-                        <span class="pl" style="--pl: 2">Countries</span>
-                    </li>
+                    <?php endforeach ?>
                 </ol>
             </div>
-            <h4 class="font-size font-bold text-inherit" style="--font-size: 1.1"><?php echo htmlspecialchars($page_title) ?></h4>
+            <h4 class="font-size font-bold text-inherit" style="--font-size: 18px"><?php echo htmlspecialchars($layout_title) ?></h4>
         </div>
         <main class="my px font-size color" style="--my: 7; --px: 6; --font-size: 0.9; --color: #4c4c5c">

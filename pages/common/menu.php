@@ -5,7 +5,7 @@ const menu = [
         'label' => 'Geography',
         'items' => [
             [
-                'label' => 'Catalog',
+                'label' => 'Countries',
                 'icon' => 'uil-home-alt',
                 'open' => false,
                 'items' => [
@@ -30,7 +30,22 @@ const menu = [
                 'items' => [
                     [
                         'label' => 'Analytics',
-                        'to' => 'c',
+                        'href' => 'c',
+                    ]
+                ]
+            ]
+        ]
+    ],
+    [
+        'label' => 'Products',
+        'items' => [
+            [
+                'label' => 'Hotels',
+                'icon' => 'uil-home-alt',
+                'items' => [
+                    [
+                        'label' => 'Import',
+                        'href' => '/hotels-import'
                     ]
                 ]
             ]

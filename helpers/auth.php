@@ -9,7 +9,7 @@ function is_logged_in()
 function require_auth()
 {
     if (!is_logged_in()) {
-        header("Location: ?route=login");
+        header("Location: /login");
         exit;
     }
 }

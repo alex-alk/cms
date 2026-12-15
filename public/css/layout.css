@@ -7,8 +7,17 @@
 .fixed {
   position: fixed;
 }
+.flex {
+  display: flex;
+}
+.float-right {
+  float: right;
+}
 .grid {
   display: grid;
+}
+.hidden {
+  display: none;
 }
 .inline-block {
   display: inline-block;
@@ -16,14 +25,11 @@
 .overflow-auto {
   overflow: auto;
 }
-.flex {
-  display: flex;
-}
-.float-right {
-  float: right;
-}
 .inline-flex {
   display: inline-flex;
+}
+.left {
+  left: calc(var(--left, 0) * var(--spacing));
 }
 .overflow-hidden {
   overflow: hidden;
@@ -33,7 +39,4 @@
 }
 .top {
   top: calc(var(--top, 0) * var(--spacing));
-}
-.left {
-  left: calc(var(--left, 0) * var(--spacing));
 }

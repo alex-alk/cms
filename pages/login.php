@@ -10,18 +10,19 @@
                 </p>
             </div>
 
-            <form>
+            <form method="POST">
                 <input type="hidden" name="csrf" value="<?= csrf_token() ?>">
 
                 <div class="mb" style="--mb: 6">
                     <label class="label">Email</label><span class="text-danger"> *</span>
-                    <input class="input" placeholder="Enter your email" v-model="email" />
+                    <input class="input" placeholder="Enter your email" v-model="email" name="email" />
                 </div>
 
                 <div class="mb" style="--mb: 6">
                     <label class="label">Password</label>
                     <div class="flex w-full">
                         <input
+                            name="password"
                             v-model="password"
                             type="password"
                             placeholder="Enter your password"
@@ -41,7 +42,7 @@
                     <label class="label" for="cb">I accept <a class="color" style="--color: rgb(114,124,245)" href="/">Terms and Conditions</a></label>
                 </div>
                 <div class="w-full flex justify-center">
-                    <button type="button" class="btn btn-primary" @click="submit" :disabled="loading">
+                    <button type="submit" class="btn btn-primary" @click="submit" :disabled="loading">
                         Sign In
                     </button>
                 </div>

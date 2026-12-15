@@ -1,0 +1,158 @@
+{
+  "provider": "tui",
+  "data_type": "geography",
+  "version": 1,
+  "countries": [
+    {
+      "external_id": "TUI-COUNTRY-001",
+      "name": "Turcia",
+      "name_en": "Turkey",
+      "regions": [
+        {
+          "external_id": "TUI-REGION-001",
+          "name": "Riviera Turcească",
+          "destinations": [
+            {"external_id": "TUI-DEST-001", "name": "Antalya", "name_en": "Antalya", "type": "city"},
+            {"external_id": "TUI-DEST-002", "name": "Side", "name_en": "Side", "type": "resort"},
+            {"external_id": "TUI-DEST-003", "name": "Alanya", "name_en": "Alanya", "type": "resort"},
+            {"external_id": "TUI-DEST-004", "name": "Belek", "name_en": "Belek", "type": "resort"},
+            {"external_id": "TUI-DEST-005", "name": "Kemer", "name_en": "Kemer", "type": "resort"}
+          ]
+        },
+        {
+          "external_id": "TUI-REGION-002",
+          "name": "Coasta Egeeană",
+          "destinations": [
+            {"external_id": "TUI-DEST-006", "name": "Bodrum", "name_en": "Bodrum", "type": "resort"},
+            {"external_id": "TUI-DEST-007", "name": "Kuşadası", "name_en": "Kusadasi", "type": "resort"},
+            {"external_id": "TUI-DEST-008", "name": "Marmaris", "name_en": "Marmaris", "type": "resort"}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "TUI-COUNTRY-002",
+      "name": "Egipt",
+      "name_en": "Egypt",
+      "regions": [
+        {
+          "external_id": "TUI-REGION-003",
+          "name": "Marea Roșie",
+          "destinations": [
+            {"external_id": "TUI-DEST-009", "name": "Hurghada", "name_en": "Hurghada", "type": "city"},
+            {"external_id": "TUI-DEST-010", "name": "Makadi Bay", "name_en": "Makadi Bay", "type": "resort"},
+            {"external_id": "TUI-DEST-011", "name": "Sharm El Sheikh", "name_en": "Sharm El Sheikh", "type": "city"},
+            {"external_id": "TUI-DEST-012", "name": "Marsa Alam", "name_en": "Marsa Alam", "type": "resort"}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "TUI-COUNTRY-003",
+      "name": "Grecia",
+      "name_en": "Greece",
+      "regions": [
+        {
+          "external_id": "TUI-REGION-004",
+          "name": "Creta",
+          "destinations": [
+            {"external_id": "TUI-DEST-013", "name": "Heraklion", "name_en": "Heraklion", "type": "city"},
+            {"external_id": "TUI-DEST-014", "name": "Hersonissos", "name_en": "Hersonissos", "type": "resort"},
+            {"external_id": "TUI-DEST-015", "name": "Rethymno", "name_en": "Rethymno", "type": "resort"}
+          ]
+        },
+        {
+          "external_id": "TUI-REGION-005",
+          "name": "Rodos",
+          "destinations": [
+            {"external_id": "TUI-DEST-016", "name": "Rhodes Town", "name_en": "Rhodes Town", "type": "city"},
+            {"external_id": "TUI-DEST-017", "name": "Faliraki", "name_en": "Faliraki", "type": "resort"}
+          ]
+        },
+        {
+          "external_id": "TUI-REGION-006",
+          "name": "Zakynthos",
+          "destinations": [
+            {"external_id": "TUI-DEST-018", "name": "Laganas", "name_en": "Laganas", "type": "resort"}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "TUI-COUNTRY-004",
+      "name": "Tunisia",
+      "name_en": "Tunisia",
+      "regions": [
+        {
+          "external_id": "TUI-REGION-007",
+          "name": "Coasta Tunisiană",
+          "destinations": [
+            {"external_id": "TUI-DEST-019", "name": "Hammamet", "name_en": "Hammamet", "type": "resort"},
+            {"external_id": "TUI-DEST-020", "name": "Sousse", "name_en": "Sousse", "type": "city"},
+            {"external_id": "TUI-DEST-021", "name": "Port El Kantaoui", "name_en": "Port El Kantaoui", "type": "resort"}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "TUI-COUNTRY-005",
+      "name": "Bulgaria",
+      "name_en": "Bulgaria",
+      "regions": [
+        {
+          "external_id": "TUI-REGION-008",
+          "name": "Riviera Bulgară",
+          "destinations": [
+            {"external_id": "TUI-DEST-022", "name": "Sunny Beach", "name_en": "Sunny Beach", "type": "resort"},
+            {"external_id": "TUI-DEST-023", "name": "Golden Sands", "name_en": "Golden Sands", "type": "resort"}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "TUI-COUNTRY-006",
+      "name": "Spania",
+      "name_en": "Spain",
+      "regions": [
+        {
+          "external_id": "TUI-REGION-009",
+          "name": "Insulele Baleare",
+          "destinations": [
+            {"external_id": "TUI-DEST-024", "name": "Mallorca", "name_en": "Mallorca", "type": "island"},
+            {"external_id": "TUI-DEST-025", "name": "Ibiza", "name_en": "Ibiza", "type": "island"}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "TUI-COUNTRY-007",
+      "name": "Cipru",
+      "name_en": "Cyprus",
+      "regions": [
+        {
+          "external_id": "TUI-REGION-010",
+          "name": "Coasta de Sud",
+          "destinations": [
+            {"external_id": "TUI-DEST-026", "name": "Larnaca", "name_en": "Larnaca", "type": "city"},
+            {"external_id": "TUI-DEST-027", "name": "Ayia Napa", "name_en": "Ayia Napa", "type": "resort"}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "TUI-COUNTRY-008",
+      "name": "România",
+      "name_en": "Romania",
+      "regions": [
+        {
+          "external_id": "TUI-REGION-011",
+          "name": "Litoral",
+          "destinations": [
+            {"external_id": "TUI-DEST-028", "name": "Mamaia", "name_en": "Mamaia", "type": "resort"},
+            {"external_id": "TUI-DEST-029", "name": "Eforie Nord", "name_en": "Eforie Nord", "type": "resort"}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 <?php
 
 if (isPost()) {
-    require 'database/connection.php';
+    require __DIR__ . '/../database/connection.php';
 
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
@@ -17,10 +17,10 @@ if (isPost()) {
             $error = "Email sau parolă greșită";
         } else {
             login_user($user);
-            header("Location: ?route=dashboard");
+            header("Location: /dashboard");
             exit;
         }
     }
 }
 
-require 'pages/login.php';
+require __DIR__ . '/../pages/login.php';

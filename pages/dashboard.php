@@ -1,3 +1,4 @@
+<?php $layout_title = 'Panou principal'; ?>
 <?php /*$scripts = ['script.js'];*/ ?>
 <?php require 'common/layout-begin.php'; ?>
 

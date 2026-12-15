@@ -1,0 +1,191 @@
+{
+  "provider": "amara_tour",
+  "data_type": "geography",
+  "version": 1,
+  "countries": [
+    {
+      "external_id": "AMR-COUNTRY-001",
+      "name": "Turcia",
+      "name_en": "Turkey",
+      "regions": [
+        {
+          "external_id": "AMR-REGION-001",
+          "name": "Riviera Turcească",
+          "destinations": [
+            {"external_id": "AMR-DEST-001", "name": "Antalya", "name_en": "Antalya", "type": "city"},
+            {"external_id": "AMR-DEST-002", "name": "Lara", "name_en": "Lara", "type": "resort"},
+            {"external_id": "AMR-DEST-003", "name": "Belek", "name_en": "Belek", "type": "resort"},
+            {"external_id": "AMR-DEST-004", "name": "Side", "name_en": "Side", "type": "resort"},
+            {"external_id": "AMR-DEST-005", "name": "Alanya", "name_en": "Alanya", "type": "resort"},
+            {"external_id": "AMR-DEST-006", "name": "Kemer", "name_en": "Kemer", "type": "resort"}
+          ]
+        },
+        {
+          "external_id": "AMR-REGION-002",
+          "name": "Coasta Egeeană",
+          "destinations": [
+            {"external_id": "AMR-DEST-007", "name": "Bodrum", "name_en": "Bodrum", "type": "resort"},
+            {"external_id": "AMR-DEST-008", "name": "Kuşadası", "name_en": "Kusadasi", "type": "resort"},
+            {"external_id": "AMR-DEST-009", "name": "Marmaris", "name_en": "Marmaris", "type": "resort"}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "AMR-COUNTRY-002",
+      "name": "Egipt",
+      "name_en": "Egypt",
+      "regions": [
+        {
+          "external_id": "AMR-REGION-003",
+          "name": "Marea Roșie",
+          "destinations": [
+            {"external_id": "AMR-DEST-010", "name": "Hurghada", "name_en": "Hurghada", "type": "city"},
+            {"external_id": "AMR-DEST-011", "name": "El Gouna", "name_en": "El Gouna", "type": "resort"},
+            {"external_id": "AMR-DEST-012", "name": "Makadi Bay", "name_en": "Makadi Bay", "type": "resort"},
+            {"external_id": "AMR-DEST-013", "name": "Sahl Hasheesh", "name_en": "Sahl Hasheesh", "type": "resort"}
+          ]
+        },
+        {
+          "external_id": "AMR-REGION-004",
+          "name": "Peninsula Sinai",
+          "destinations": [
+            {"external_id": "AMR-DEST-014", "name": "Sharm El Sheikh", "name_en": "Sharm El Sheikh", "type": "city"},
+            {"external_id": "AMR-DEST-015", "name": "Dahab", "name_en": "Dahab", "type": "resort"}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "AMR-COUNTRY-003",
+      "name": "Grecia",
+      "name_en": "Greece",
+      "regions": [
+        {
+          "external_id": "AMR-REGION-005",
+          "name": "Creta",
+          "destinations": [
+            {"external_id": "AMR-DEST-016", "name": "Heraklion", "name_en": "Heraklion", "type": "city"},
+            {"external_id": "AMR-DEST-017", "name": "Hersonissos", "name_en": "Hersonissos", "type": "resort"},
+            {"external_id": "AMR-DEST-018", "name": "Rethymno", "name_en": "Rethymno", "type": "resort"}
+          ]
+        },
+        {
+          "external_id": "AMR-REGION-006",
+          "name": "Rodos",
+          "destinations": [
+            {"external_id": "AMR-DEST-019", "name": "Rhodes Town", "name_en": "Rhodes Town", "type": "city"},
+            {"external_id": "AMR-DEST-020", "name": "Faliraki", "name_en": "Faliraki", "type": "resort"},
+            {"external_id": "AMR-DEST-021", "name": "Ialyssos", "name_en": "Ialyssos", "type": "resort"}
+          ]
+        },
+        {
+          "external_id": "AMR-REGION-007",
+          "name": "Zakynthos",
+          "destinations": [
+            {"external_id": "AMR-DEST-022", "name": "Zakynthos", "name_en": "Zakynthos", "type": "island"},
+            {"external_id": "AMR-DEST-023", "name": "Laganas", "name_en": "Laganas", "type": "resort"}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "AMR-COUNTRY-004",
+      "name": "Tunisia",
+      "name_en": "Tunisia",
+      "regions": [
+        {
+          "external_id": "AMR-REGION-008",
+          "name": "Coasta Tunisiană",
+          "destinations": [
+            {"external_id": "AMR-DEST-024", "name": "Hammamet", "name_en": "Hammamet", "type": "resort"},
+            {"external_id": "AMR-DEST-025", "name": "Sousse", "name_en": "Sousse", "type": "city"},
+            {"external_id": "AMR-DEST-026", "name": "Monastir", "name_en": "Monastir", "type": "city"},
+            {"external_id": "AMR-DEST-027", "name": "Mahdia", "name_en": "Mahdia", "type": "resort"},
+            {"external_id": "AMR-DEST-028", "name": "Port El Kantaoui", "name_en": "Port El Kantaoui", "type": "resort"}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "AMR-COUNTRY-005",
+      "name": "Bulgaria",
+      "name_en": "Bulgaria",
+      "regions": [
+        {
+          "external_id": "AMR-REGION-009",
+          "name": "Riviera Bulgară",
+          "destinations": [
+            {"external_id": "AMR-DEST-029", "name": "Sunny Beach", "name_en": "Sunny Beach", "type": "resort"},
+            {"external_id": "AMR-DEST-030", "name": "Nessebar", "name_en": "Nessebar", "type": "city"},
+            {"external_id": "AMR-DEST-031", "name": "Golden Sands", "name_en": "Golden Sands", "type": "resort"},
+            {"external_id": "AMR-DEST-032", "name": "Albena", "name_en": "Albena", "type": "resort"}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "AMR-COUNTRY-006",
+      "name": "Spania",
+      "name_en": "Spain",
+      "regions": [
+        {
+          "external_id": "AMR-REGION-010",
+          "name": "Insulele Baleare",
+          "destinations": [
+            {"external_id": "AMR-DEST-033", "name": "Mallorca", "name_en": "Mallorca", "type": "island"},
+            {"external_id": "AMR-DEST-034", "name": "Ibiza", "name_en": "Ibiza", "type": "island"}
+          ]
+        },
+        {
+          "external_id": "AMR-REGION-011",
+          "name": "Costa del Sol",
+          "destinations": [
+            {"external_id": "AMR-DEST-035", "name": "Malaga", "name_en": "Malaga", "type": "city"},
+            {"external_id": "AMR-DEST-036", "name": "Marbella", "name_en": "Marbella", "type": "resort"}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "AMR-COUNTRY-007",
+      "name": "Cipru",
+      "name_en": "Cyprus",
+      "regions": [
+        {
+          "external_id": "AMR-REGION-012",
+          "name": "Coasta Ciprului",
+          "destinations": [
+            {"external_id": "AMR-DEST-037", "name": "Larnaca", "name_en": "Larnaca", "type": "city"},
+            {"external_id": "AMR-DEST-038", "name": "Limassol", "name_en": "Limassol", "type": "city"},
+            {"external_id": "AMR-DEST-039", "name": "Ayia Napa", "name_en": "Ayia Napa", "type": "resort"}
+          ]
+        }
+      ]
+    },
+    {
+      "external_id": "AMR-COUNTRY-008",
+      "name": "România",
+      "name_en": "Romania",
+      "regions": [
+        {
+          "external_id": "AMR-REGION-013",
+          "name": "Litoral",
+          "destinations": [
+            {"external_id": "AMR-DEST-040", "name": "Mamaia", "name_en": "Mamaia", "type": "resort"},
+            {"external_id": "AMR-DEST-041", "name": "Eforie Nord", "name_en": "Eforie Nord", "type": "resort"},
+            {"external_id": "AMR-DEST-042", "name": "Neptun", "name_en": "Neptun", "type": "resort"}
+          ]
+        },
+        {
+          "external_id": "AMR-REGION-014",
+          "name": "Valea Prahovei",
+          "destinations": [
+            {"external_id": "AMR-DEST-043", "name": "Sinaia", "name_en": "Sinaia", "type": "city"},
+            {"external_id": "AMR-DEST-044", "name": "Bușteni", "name_en": "Busteni", "type": "city"}
+          ]
+        }
+      ]
+    }
+  ]
+}
