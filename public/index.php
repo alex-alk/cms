@@ -5,9 +5,11 @@ require '../helpers/auth.php';
 require '../helpers/csrf.php';
 require '../helpers/utils.php';
 
-if (isPost()) {
+$isPost = isPost();
 
-    $requestData = json_decode(file_get_contents('php://input'), true) ?? [];
+if ($isPost) {
+
+    $requestData = getRequestData();
     if (!csrf_check($requestData['csrf'] ?? '')) {
         http_response_code(403);
         die("CSRF token invalid");
@@ -20,12 +22,25 @@ if (isPost()) {
 
 $route = $_GET['route'] ?? 'home';
 
-$protectedRoutes = [
-    'dashboard' => '../controllers/dashboard-controller.php',
-    'countries-catalog' => '../controllers/catalog-countries-controller.php',
-    'hotels-import' => '../controllers/hotels-import-controller.php',
-    'to' => '../controllers/to-controller.php'
-];
+if ($isPost) {
+    $protectedRoutes = [
+        'offer-search' => ['../controllers/offer-search-controller.php', 'offer_search'],
+        'import-geography' => ['../controllers/import-geography-controller.php','import'],
+        'import-hotels' => ['../controllers/import-hotels-controller.php','import'],
+    ];
+} else {
+    $protectedRoutes = [
+        'dashboard' => '../controllers/dashboard-controller.php',
+        'countries-catalog' => '../controllers/catalog-countries-controller.php',
+        'hotels-import' => ['../controllers/hotels-import-controller.php', 'index'],
+        'to-download-hotels' => ['../controllers/to-controller.php', 'download_hotels'],
+        'to-download-geography' => ['../controllers/to-controller.php','download_geography'],
+        'import-geography' => ['../controllers/import-geography-controller.php','index'],
+        'countries-mapping' => ['../controllers/countries-mapping-controller.php','index'],
+        'provider-countries' => ['../controllers/provider-countries-controller.php','index'],
+        'import-hotels' => ['../controllers/import-hotels-controller.php','index'],
+    ];
+}
 
 $freeRoutes = [
     'migrate' => '../controllers/migrate-controller.php',
@@ -37,7 +52,8 @@ $freeRoutes = [
 if (isset($protectedRoutes[$route])) {
     require_auth();
 
-    require $protectedRoutes[$route];
+    require $protectedRoutes[$route][0];
+    $protectedRoutes[$route][1]();
     exit;
 }
 

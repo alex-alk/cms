@@ -1,7 +1,8 @@
+
 {
-  "note": "Date integral fictive pentru testare. city_id referă external_id-urile destinațiilor din JSON-ul de geografie Amara creat anterior. Unele valori city_id indică stațiunea corespunzătoare localității/adresei, nu neapărat orașul administrativ.",
-  "provider": "amara_tour",
-  "imported_at": "2026-12-15T10:00:00Z",
+  "note": "Date fictive pentru testare. Toate valorile city_id corespund destinatiilor de tip city din geografia Amara.",
+  "provider": "amara",
+  "imported_at": "2026-12-20T10:00:00Z",
   "hotels": [
     {
       "external_id": "AMR-10001",
@@ -14,171 +15,92 @@
       "latitude": 36.8512,
       "longitude": 30.8571,
       "description": "Resort modern situat pe malul Mării Mediterane, cu plajă privată, piscine exterioare și facilități pentru familii.",
-      "facilities": [
-        "Private beach",
-        "Outdoor pool",
-        "Indoor pool",
-        "Spa",
-        "Fitness center",
-        "Kids club",
-        "Restaurant",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10001/exterior.jpg",
-        "https://example.com/amara_tour/10001/pool.jpg",
-        "https://example.com/amara_tour/10001/beach.jpg"
-      ]
+      "facilities": ["Private beach", "Outdoor pool", "Indoor pool", "Spa", "Fitness center", "Kids club", "Restaurant", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10001/exterior.jpg", "https://example.com/amara_tour/10001/pool.jpg", "https://example.com/amara_tour/10001/beach.jpg"]
     },
     {
       "external_id": "AMR-10002",
       "name": "Blue Horizon Palace",
       "stars": 5,
       "country": "Turcia",
-      "city": "Side",
-      "city_id": "AMR-DEST-004",
-      "address": "Evrenseki, Side",
-      "latitude": 36.8071,
-      "longitude": 31.3324,
+      "city": "Belek",
+      "city_id": "AMR-DEST-002",
+      "address": "Evrenseki, Belek",
+      "latitude": 36.8665,
+      "longitude": 31.0556,
       "description": "Hotel elegant cu acces direct la plajă, camere spațioase și servicii all-inclusive.",
-      "facilities": [
-        "Private beach",
-        "Outdoor pool",
-        "Water slides",
-        "Spa",
-        "Sauna",
-        "Kids club",
-        "A la carte restaurant",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10002/hotel.jpg",
-        "https://example.com/amara_tour/10002/pool.jpg"
-      ]
+      "facilities": ["Private beach", "Outdoor pool", "Water slides", "Spa", "Sauna", "Kids club", "A la carte restaurant", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10002/hotel.jpg", "https://example.com/amara_tour/10002/pool.jpg"]
     },
     {
       "external_id": "AMR-10003",
       "name": "Coral Bay Resort",
       "stars": 4,
-      "country": "Egipt",
-      "city": "Hurghada",
-      "city_id": "AMR-DEST-010",
-      "address": "Village Road, Hurghada",
-      "latitude": 27.1767,
-      "longitude": 33.8116,
+      "country": "Grecia",
+      "city": "Heraklion",
+      "city_id": "AMR-DEST-015",
+      "address": "Coastal area, Heraklion",
+      "latitude": 35.3387,
+      "longitude": 25.1442,
       "description": "Complex turistic potrivit pentru vacanțe active, cu piscine, activități sportive și acces la plajă.",
-      "facilities": [
-        "Private beach",
-        "Outdoor pool",
-        "Diving center",
-        "Animation",
-        "Restaurant",
-        "Bar",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10003/exterior.jpg",
-        "https://example.com/amara_tour/10003/beach.jpg"
-      ]
+      "facilities": ["Private beach", "Outdoor pool", "Diving center", "Animation", "Restaurant", "Bar", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10003/exterior.jpg", "https://example.com/amara_tour/10003/beach.jpg"]
     },
     {
       "external_id": "AMR-10004",
       "name": "Golden Dunes Hotel",
       "stars": 5,
-      "country": "Egipt",
-      "city": "Sharm El Sheikh",
-      "city_id": "AMR-DEST-014",
-      "address": "Nabq Bay, Sharm El Sheikh",
-      "latitude": 28.0356,
-      "longitude": 34.4312,
+      "country": "Grecia",
+      "city": "Chania",
+      "city_id": "AMR-DEST-016",
+      "address": "Coastal area, Chania",
+      "latitude": 35.5138,
+      "longitude": 24.0180,
       "description": "Hotel de lux într-o zonă liniștită, cu grădini amenajate, piscine și centru wellness.",
-      "facilities": [
-        "Private beach",
-        "Outdoor pool",
-        "Spa",
-        "Fitness center",
-        "Tennis court",
-        "Kids club",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10004/garden.jpg",
-        "https://example.com/amara_tour/10004/pool.jpg"
-      ]
+      "facilities": ["Private beach", "Outdoor pool", "Spa", "Fitness center", "Tennis court", "Kids club", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10004/garden.jpg", "https://example.com/amara_tour/10004/pool.jpg"]
     },
     {
       "external_id": "AMR-10005",
       "name": "Mediterranean Pearl",
       "stars": 4,
       "country": "Grecia",
-      "city": "Rhodes",
-      "city_id": "AMR-DEST-020",
-      "address": "Faliraki, Rhodes",
+      "city": "Rodos",
+      "city_id": "AMR-DEST-017",
+      "address": "Faliraki, Rodos",
       "latitude": 36.3402,
       "longitude": 28.2012,
       "description": "Hotel de vacanță aproape de plajă, cu atmosferă relaxată și facilități pentru familii.",
-      "facilities": [
-        "Outdoor pool",
-        "Children pool",
-        "Restaurant",
-        "Bar",
-        "Kids club",
-        "Wi-Fi",
-        "Parking"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10005/exterior.jpg",
-        "https://example.com/amara_tour/10005/room.jpg"
-      ]
+      "facilities": ["Outdoor pool", "Children pool", "Restaurant", "Bar", "Kids club", "Wi-Fi", "Parking"],
+      "images": ["https://example.com/amara_tour/10005/exterior.jpg", "https://example.com/amara_tour/10005/room.jpg"]
     },
     {
       "external_id": "AMR-10006",
       "name": "Aegean Sun Resort",
       "stars": 5,
       "country": "Grecia",
-      "city": "Crete",
-      "city_id": "AMR-DEST-017",
-      "address": "Hersonissos, Crete",
+      "city": "Heraklion",
+      "city_id": "AMR-DEST-015",
+      "address": "Hersonissos, Heraklion",
       "latitude": 35.3187,
       "longitude": 25.3926,
       "description": "Resort premium cu vedere la mare, restaurante tematice și facilități sportive.",
-      "facilities": [
-        "Outdoor pool",
-        "Indoor pool",
-        "Spa",
-        "Gym",
-        "Tennis court",
-        "Restaurant",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10006/sea-view.jpg",
-        "https://example.com/amara_tour/10006/pool.jpg"
-      ]
+      "facilities": ["Outdoor pool", "Indoor pool", "Spa", "Gym", "Tennis court", "Restaurant", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10006/sea-view.jpg", "https://example.com/amara_tour/10006/pool.jpg"]
     },
     {
       "external_id": "AMR-10007",
       "name": "Palm Garden Resort",
       "stars": 4,
       "country": "Turcia",
-      "city": "Alanya",
-      "city_id": "AMR-DEST-005",
-      "address": "Konakli, Alanya",
-      "latitude": 36.5911,
-      "longitude": 31.8684,
+      "city": "Bodrum",
+      "city_id": "AMR-DEST-003",
+      "address": "Coastal area, Bodrum",
+      "latitude": 37.0344,
+      "longitude": 27.4305,
       "description": "Hotel înconjurat de grădini, cu piscine, programe de animație și activități pentru copii.",
-      "facilities": [
-        "Outdoor pool",
-        "Water slides",
-        "Kids club",
-        "Restaurant",
-        "Beach shuttle",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10007/garden.jpg",
-        "https://example.com/amara_tour/10007/pool.jpg"
-      ]
+      "facilities": ["Outdoor pool", "Water slides", "Kids club", "Restaurant", "Beach shuttle", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10007/garden.jpg", "https://example.com/amara_tour/10007/pool.jpg"]
     },
     {
       "external_id": "AMR-10008",
@@ -186,243 +108,139 @@
       "stars": 5,
       "country": "Turcia",
       "city": "Belek",
-      "city_id": "AMR-DEST-003",
+      "city_id": "AMR-DEST-002",
       "address": "Kadriye, Belek",
       "latitude": 36.8665,
       "longitude": 31.0556,
       "description": "Resort premium cu terenuri sportive, restaurante à la carte și servicii all-inclusive.",
-      "facilities": [
-        "Private beach",
-        "Outdoor pool",
-        "Golf course",
-        "Spa",
-        "Fitness center",
-        "Kids club",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10008/exterior.jpg",
-        "https://example.com/amara_tour/10008/golf.jpg"
-      ]
+      "facilities": ["Private beach", "Outdoor pool", "Golf course", "Spa", "Fitness center", "Kids club", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10008/exterior.jpg", "https://example.com/amara_tour/10008/golf.jpg"]
     },
     {
       "external_id": "AMR-10009",
       "name": "Sapphire Beach Hotel",
       "stars": 4,
-      "country": "Tunisia",
-      "city": "Hammamet",
-      "city_id": "AMR-DEST-024",
-      "address": "Yasmine Hammamet",
-      "latitude": 36.3742,
-      "longitude": 10.5397,
+      "country": "Turcia",
+      "city": "Marmaris",
+      "city_id": "AMR-DEST-004",
+      "address": "Coastal area, Marmaris",
+      "latitude": 36.8550,
+      "longitude": 28.2742,
       "description": "Hotel confortabil, cu acces la plajă, piscine și restaurante cu specific local și internațional.",
-      "facilities": [
-        "Private beach",
-        "Outdoor pool",
-        "Indoor pool",
-        "Restaurant",
-        "Spa",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10009/beach.jpg",
-        "https://example.com/amara_tour/10009/hotel.jpg"
-      ]
+      "facilities": ["Private beach", "Outdoor pool", "Indoor pool", "Restaurant", "Spa", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10009/beach.jpg", "https://example.com/amara_tour/10009/hotel.jpg"]
     },
     {
       "external_id": "AMR-10010",
       "name": "Desert Rose Palace",
       "stars": 5,
-      "country": "Egipt",
-      "city": "Hurghada",
-      "city_id": "AMR-DEST-010",
-      "address": "Touristic Promenade, Hurghada",
-      "latitude": 27.1597,
-      "longitude": 33.8271,
-      "description": "Resort cu grădini tropicale, piscine generoase și acces direct la Marea Roșie.",
-      "facilities": [
-        "Private beach",
-        "Outdoor pool",
-        "Aqua park",
-        "Spa",
-        "Diving center",
-        "Kids club",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10010/garden.jpg",
-        "https://example.com/amara_tour/10010/aqua-park.jpg"
-      ]
+      "country": "Turcia",
+      "city": "Antalya",
+      "city_id": "AMR-DEST-001",
+      "address": "Lara Beach, Antalya",
+      "latitude": 36.8540,
+      "longitude": 30.8850,
+      "description": "Resort cu grădini tropicale, piscine generoase și acces direct la Marea Mediterană.",
+      "facilities": ["Private beach", "Outdoor pool", "Aqua park", "Spa", "Diving center", "Kids club", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10010/garden.jpg", "https://example.com/amara_tour/10010/aqua-park.jpg"]
     },
     {
       "external_id": "AMR-10011",
       "name": "Adriatic Blue Resort",
       "stars": 4,
-      "country": "Bulgaria",
-      "city": "Sunny Beach",
-      "city_id": "AMR-DEST-029",
-      "address": "Sunny Beach, Nessebar",
-      "latitude": 42.6951,
-      "longitude": 27.709,
+      "country": "Grecia",
+      "city": "Chania",
+      "city_id": "AMR-DEST-016",
+      "address": "Coastal area, Chania",
+      "latitude": 35.5200,
+      "longitude": 24.0300,
       "description": "Hotel aproape de plajă, potrivit pentru familii și cupluri, cu servicii all-inclusive.",
-      "facilities": [
-        "Outdoor pool",
-        "Children pool",
-        "Restaurant",
-        "Bar",
-        "Kids club",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10011/pool.jpg",
-        "https://example.com/amara_tour/10011/exterior.jpg"
-      ]
+      "facilities": ["Outdoor pool", "Children pool", "Restaurant", "Bar", "Kids club", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10011/pool.jpg", "https://example.com/amara_tour/10011/exterior.jpg"]
     },
     {
       "external_id": "AMR-10012",
       "name": "Royal Marina Resort",
       "stars": 5,
       "country": "Turcia",
-      "city": "Kemer",
-      "city_id": "AMR-DEST-006",
-      "address": "Göynük, Kemer",
+      "city": "Marmaris",
+      "city_id": "AMR-DEST-004",
+      "address": "Coastal area, Marmaris",
       "latitude": 36.6592,
-      "longitude": 30.5601,
+      "longitude": 28.2601,
       "description": "Resort între munți și mare, cu plajă privată, piscine și facilități de wellness.",
-      "facilities": [
-        "Private beach",
-        "Outdoor pool",
-        "Spa",
-        "Sauna",
-        "Tennis court",
-        "Kids club",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10012/mountain-view.jpg",
-        "https://example.com/amara_tour/10012/pool.jpg"
-      ]
+      "facilities": ["Private beach", "Outdoor pool", "Spa", "Sauna", "Tennis court", "Kids club", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10012/mountain-view.jpg", "https://example.com/amara_tour/10012/pool.jpg"]
     },
     {
       "external_id": "AMR-10013",
       "name": "Sunset Bay Hotel",
       "stars": 3,
       "country": "Grecia",
-      "city": "Zakynthos",
-      "city_id": "AMR-DEST-023",
-      "address": "Laganas, Zakynthos",
-      "latitude": 37.7161,
-      "longitude": 20.8675,
+      "city": "Rodos",
+      "city_id": "AMR-DEST-017",
+      "address": "Laganas area, Rodos",
+      "latitude": 36.4147,
+      "longitude": 28.1550,
       "description": "Hotel simplu și primitor, situat aproape de plajă și de principalele zone de agrement.",
-      "facilities": [
-        "Outdoor pool",
-        "Restaurant",
-        "Bar",
-        "Wi-Fi",
-        "Parking"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10013/exterior.jpg",
-        "https://example.com/amara_tour/10013/pool.jpg"
-      ]
+      "facilities": ["Outdoor pool", "Restaurant", "Bar", "Wi-Fi", "Parking"],
+      "images": ["https://example.com/amara_tour/10013/exterior.jpg", "https://example.com/amara_tour/10013/pool.jpg"]
     },
     {
       "external_id": "AMR-10014",
       "name": "Luna Mare Resort",
       "stars": 5,
       "country": "Turcia",
-      "city": "Side",
-      "city_id": "AMR-DEST-004",
-      "address": "Çolaklı, Side",
-      "latitude": 36.7954,
-      "longitude": 31.3421,
+      "city": "Bodrum",
+      "city_id": "AMR-DEST-003",
+      "address": "Coastal area, Bodrum",
+      "latitude": 37.0454,
+      "longitude": 27.4421,
       "description": "Resort modern cu facilități premium, piscine, restaurante și programe de divertisment.",
-      "facilities": [
-        "Private beach",
-        "Outdoor pool",
-        "Indoor pool",
-        "Spa",
-        "Gym",
-        "Kids club",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10014/pool.jpg",
-        "https://example.com/amara_tour/10014/room.jpg"
-      ]
+      "facilities": ["Private beach", "Outdoor pool", "Indoor pool", "Spa", "Gym", "Kids club", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10014/pool.jpg", "https://example.com/amara_tour/10014/room.jpg"]
     },
     {
       "external_id": "AMR-10015",
       "name": "Blue Lagoon Palace",
       "stars": 4,
-      "country": "Egipt",
-      "city": "Sharm El Sheikh",
-      "city_id": "AMR-DEST-014",
-      "address": "Naama Bay, Sharm El Sheikh",
-      "latitude": 27.9158,
-      "longitude": 34.33,
+      "country": "Grecia",
+      "city": "Heraklion",
+      "city_id": "AMR-DEST-015",
+      "address": "Coastal area, Heraklion",
+      "latitude": 35.3300,
+      "longitude": 25.1600,
       "description": "Hotel aproape de restaurante și zone de promenadă, cu piscine și activități recreative.",
-      "facilities": [
-        "Outdoor pool",
-        "Private beach",
-        "Diving center",
-        "Restaurant",
-        "Bar",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10015/beach.jpg",
-        "https://example.com/amara_tour/10015/pool.jpg"
-      ]
+      "facilities": ["Outdoor pool", "Private beach", "Diving center", "Restaurant", "Bar", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10015/beach.jpg", "https://example.com/amara_tour/10015/pool.jpg"]
     },
     {
       "external_id": "AMR-10016",
       "name": "Emerald Coast Resort",
       "stars": 5,
-      "country": "Tunisia",
-      "city": "Sousse",
-      "city_id": "AMR-DEST-028",
-      "address": "Port El Kantaoui, Sousse",
+      "country": "Grecia",
+      "city": "Chania",
+      "city_id": "AMR-DEST-016",
+      "address": "Coastal area, Chania",
       "latitude": 35.8944,
-      "longitude": 10.5943,
+      "longitude": 24.0180,
       "description": "Resort cu arhitectură mediteraneană, grădini, piscine și acces la plajă.",
-      "facilities": [
-        "Private beach",
-        "Outdoor pool",
-        "Spa",
-        "Golf course",
-        "Restaurant",
-        "Kids club",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10016/garden.jpg",
-        "https://example.com/amara_tour/10016/pool.jpg"
-      ]
+      "facilities": ["Private beach", "Outdoor pool", "Spa", "Golf course", "Restaurant", "Kids club", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10016/garden.jpg", "https://example.com/amara_tour/10016/pool.jpg"]
     },
     {
       "external_id": "AMR-10017",
       "name": "Olympus Grand Hotel",
       "stars": 4,
       "country": "Grecia",
-      "city": "Rhodes",
-      "city_id": "AMR-DEST-021",
-      "address": "Ialyssos, Rhodes",
+      "city": "Rodos",
+      "city_id": "AMR-DEST-017",
+      "address": "Coastal area, Rodos",
       "latitude": 36.4147,
-      "longitude": 28.155,
+      "longitude": 28.1550,
       "description": "Hotel cu atmosferă relaxată, camere moderne și facilități pentru vacanțe active.",
-      "facilities": [
-        "Outdoor pool",
-        "Tennis court",
-        "Restaurant",
-        "Bar",
-        "Gym",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10017/exterior.jpg",
-        "https://example.com/amara_tour/10017/room.jpg"
-      ]
+      "facilities": ["Outdoor pool", "Tennis court", "Restaurant", "Bar", "Gym", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10017/exterior.jpg", "https://example.com/amara_tour/10017/room.jpg"]
     },
     {
       "external_id": "AMR-10018",
@@ -432,71 +250,39 @@
       "city": "Antalya",
       "city_id": "AMR-DEST-001",
       "address": "Kundu, Antalya",
-      "latitude": 36.854,
-      "longitude": 30.885,
+      "latitude": 36.8540,
+      "longitude": 30.8850,
       "description": "Resort elegant cu plajă privată, piscine tematice și restaurante internaționale.",
-      "facilities": [
-        "Private beach",
-        "Outdoor pool",
-        "Aqua park",
-        "Spa",
-        "Kids club",
-        "Restaurant",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10018/exterior.jpg",
-        "https://example.com/amara_tour/10018/aqua-park.jpg"
-      ]
+      "facilities": ["Private beach", "Outdoor pool", "Aqua park", "Spa", "Kids club", "Restaurant", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10018/exterior.jpg", "https://example.com/amara_tour/10018/aqua-park.jpg"]
     },
     {
       "external_id": "AMR-10019",
       "name": "Mediterranean Garden Hotel",
       "stars": 3,
-      "country": "Bulgaria",
-      "city": "Golden Sands",
-      "city_id": "AMR-DEST-031",
-      "address": "Golden Sands, Varna",
-      "latitude": 43.285,
-      "longitude": 28.043,
-      "description": "Hotel accesibil, cu grădină, piscină și acces facil la plajă și restaurante.",
-      "facilities": [
-        "Outdoor pool",
-        "Restaurant",
-        "Bar",
-        "Garden",
-        "Wi-Fi",
-        "Parking"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10019/garden.jpg",
-        "https://example.com/amara_tour/10019/pool.jpg"
-      ]
+      "country": "România",
+      "city": "Brasov",
+      "city_id": "AMR-DEST-044",
+      "address": "Brasov, Transilvania",
+      "latitude": 45.6427,
+      "longitude": 25.5887,
+      "description": "Hotel accesibil, cu grădină, piscină și acces facil la restaurante și atracții locale.",
+      "facilities": ["Outdoor pool", "Restaurant", "Bar", "Garden", "Wi-Fi", "Parking"],
+      "images": ["https://example.com/amara_tour/10019/garden.jpg", "https://example.com/amara_tour/10019/pool.jpg"]
     },
     {
       "external_id": "AMR-10020",
       "name": "Imperial Sun Palace",
       "stars": 5,
       "country": "Turcia",
-      "city": "Alanya",
-      "city_id": "AMR-DEST-005",
-      "address": "Türkler, Alanya",
-      "latitude": 36.603,
-      "longitude": 31.79,
+      "city": "Belek",
+      "city_id": "AMR-DEST-002",
+      "address": "Kadriye, Belek",
+      "latitude": 36.8760,
+      "longitude": 31.0700,
       "description": "Resort all-inclusive cu piscine, tobogane acvatice, facilități sportive și programe de animație.",
-      "facilities": [
-        "Private beach",
-        "Outdoor pool",
-        "Water slides",
-        "Spa",
-        "Fitness center",
-        "Kids club",
-        "Wi-Fi"
-      ],
-      "images": [
-        "https://example.com/amara_tour/10020/exterior.jpg",
-        "https://example.com/amara_tour/10020/pool.jpg"
-      ]
+      "facilities": ["Private beach", "Outdoor pool", "Water slides", "Spa", "Fitness center", "Kids club", "Wi-Fi"],
+      "images": ["https://example.com/amara_tour/10020/exterior.jpg", "https://example.com/amara_tour/10020/pool.jpg"]
     }
   ]
 }

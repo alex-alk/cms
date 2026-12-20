@@ -1,13 +1,26 @@
 <?php
 
+
+function get_geography(): array
+{
+    $file = __DIR__ . '/../to_data/amara/geography.json';
+    $json = file_get_contents($file);
+    // Fake request 
+    sleep(3);
+
+    $records = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+
+    return $records;
+}
+
 function get_hotels(): array
 {
-    // Request către API-ul Amara
+    $file = __DIR__ . '/../to_data/amara/hotels.json';
+    $json = file_get_contents($file);
+    // Fake request
+    sleep(3);
 
-    $response = '{"a":"b"}';
+    $records = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
 
-    $data = json_decode($response, true, 512, JSON_THROW_ON_ERROR);
-    
-
-    return $data['hotels'] ?? [];
+    return $records;
 }

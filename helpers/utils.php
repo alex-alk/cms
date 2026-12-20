@@ -1,4 +1,10 @@
 <?php
+
+function getRequestData(): array
+{
+    return json_decode(file_get_contents('php://input'), true) ?? [];
+}
+
 function isPost()
 {
     return $_SERVER['REQUEST_METHOD'] === 'POST';

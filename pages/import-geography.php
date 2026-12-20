@@ -1,6 +1,6 @@
 <?php /*$scripts = ['script.js'];*/
 
-$layout_title = 'Import countries';
+$layout_title = 'Import geography';
 $breadcrumbs = ['Geography', 'Countries', 'Import countries'];
 
 require 'common/layout-begin.php'; ?>
@@ -72,7 +72,7 @@ require 'common/layout-begin.php'; ?>
         <div class="text-center">
             <h2 class="text-xl font-bold text-gray-700 tracking-tight">Procesare Import</h2>
             <p class="text-sm text-gray-400 mt-2 italic font-semibold h-5">
-                <i class="fa-solid fa-circle-notch fa-spin mr-1" id="current-step-text"></i> {{ currentStepText }}
+                <i class="fa-solid fa-circle-notch fa-spin mr-1" id="current-step-text"></i> Descarcare date
             </p>
         </div>
 
@@ -127,38 +127,40 @@ const startImport = async () => {
     const success = document.getElementById('import-success');
     const step2 = document.getElementById('step2');
 
-    const stepText = document.getElementById('current-step-text');
-    const progressBar = document.getElementById('progress-bar');
-    const progressValue = document.getElementById('progress-value');
+    //const stepText = document.getElementById('current-step-text');
+    // const progressBar = document.getElementById('progress-bar');
+    // const progressValue = document.getElementById('progress-value');
 
     loading.classList.toggle('hidden');
     step2.classList.toggle('hidden');
 
     // step 1
-    stepText.textContent = "Stabilire conexiune securizată API...";
-    await fetch(
-        '/to?function=check_connection&provider=tui'
-    );
+    //stepText.textContent = "Conectare la touroperator...";
 
-    const result = await response.json();
+    // let isFinished = false;
+    // const response = null;
+    // const result = null;
 
-    // step 2
-    stepText.textContent = "Descărcare pachete date (XML/JSON)...";
-    const response = await fetch('/to', {
+    response = await fetch('/import-geography', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-            function: 'download_hotels',
-            provider: 'tui'
+            provider: 'amara',
+            csrf: "<?= csrf_token() ?>"
         })
     });
-
     result = await response.json();
 
+    //isFinished = true;
+    
+    
+    // step 2
+
+
     // step 3
-    stepText.textContent = "Sincronizare cu tabelele de tranzit..."
+    //stepText.textContent = "Sincronizare cu tabelele de tranzit..."
 
 
 
@@ -166,15 +168,15 @@ const startImport = async () => {
 
     //document.getElementById('session-id').textContent = sessionId;
 
-    for (const step of steps) {
-        const delay = Math.floor(Math.random() * 1000) + 1000;
+    // for (const step of steps) {
+    //     const delay = Math.floor(Math.random() * 1000) + 1000;
 
-        await sleep(delay);
+    //     await sleep(delay);
 
-        document.getElementById('progress-bar').style.width = `${step.p}%`;
-        document.getElementById('progress-value').textContent = step.p;
-        document.getElementById('current-step-text').textContent = step.t;
-    }
+    //     document.getElementById('progress-bar').style.width = `${step.p}%`;
+    //     document.getElementById('progress-value').textContent = step.p;
+    //     document.getElementById('current-step-text').textContent = step.t;
+    // }
 
     loading.classList.toggle('hidden');
     success.classList.toggle('hidden');
