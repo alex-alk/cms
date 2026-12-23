@@ -1,0 +1,34 @@
+{
+  "note": "Date fictive pentru simularea ofertelor TUI.",
+  "provider": "tui",
+  "data_type": "offers",
+  "version": 1,
+  "offers": [
+    {
+      "external_id": "TUI-OFF-001",
+      "hotel_external_id": null,
+      "hotel_name": "Aegean Coast Hotel",
+      "destination": "Side",
+      "departure_city": "București",
+      "departure_date": "2027-06-19",
+      "return_date": "2027-06-26",
+      "board": "All inclusive",
+      "room_type": "Double",
+      "price": 1180.00,
+      "currency": "EUR"
+    },
+    {
+      "external_id": "TUI-OFF-002",
+      "hotel_external_id": null,
+      "hotel_name": "Bodrum Bay Resort",
+      "destination": "Bodrum",
+      "departure_city": "Timișoara",
+      "departure_date": "2027-07-10",
+      "return_date": "2027-07-17",
+      "board": "Half board",
+      "room_type": "Double",
+      "price": 980.00,
+      "currency": "EUR"
+    }
+  ]
+}

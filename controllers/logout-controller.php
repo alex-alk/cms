@@ -2,5 +2,5 @@
 
 session_destroy();
 
-header("Location: ?route=login");
+header("Location: /login");
 exit;

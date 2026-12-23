@@ -26,7 +26,7 @@ require 'common/layout-begin.php'; ?>
 </div>
 
 
-<div class="card flex-1 gap-6 px-10">
+<div class="card">
     <div id=step1>
         <h4 class="card-title">Data provider configuration</h4>
         <hr>
@@ -47,25 +47,30 @@ require 'common/layout-begin.php'; ?>
         </div>
     </div>
 
-    <div class="text-center hidden" id="step2">
-        <div
-            class="w-20 h-20 bg-[#727cf5]/10 text-[#727cf5] rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
-            <i class="fa-solid fa-cloud-arrow-down"></i>
+    <div id="step2" class="min-h flex items-center justify-center hidden" style="--min-h:80">
+        <div class="text-center">
+            <div
+                class="w h bg bg-[#727cf5]/10 text rounded-full text-3xl mx-auto mb flex items-center justify-center"
+                style="--color: #727cf5; --w:20; --h:20; --bg:#727cf51a; --mb:6">
+                <i class="fa-solid fa-cloud-arrow-down"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-700 mb" style="--mb:2">Pregătit pentru Import</h3>
+            <p class="text-gray-500 mb text-sm max-w-xs mx-auto" style="--mb:8">Datele vor fi descărcate și stocate în tabelele de tranzit
+                pentru validare.</p>
+            <button onclick="startImport()"
+                class="btn btn-primary text-white font-bold py px rounded shadow-lg shadow-blue-100 uppercase text-xs tracking-widest transition-all"
+                style="--py:3; --px: 10">
+                Lansează Importul <i class="fa-solid fa-play ml-2"></i>
+            </button>
         </div>
-        <h2 class="text-xl font-bold text-gray-700 mb-2">Pregătit pentru Import</h2>
-        <p class="text-gray-500 mb-8 text-sm max-w-xs mx-auto">Datele vor fi descărcate și stocate în tabelele de tranzit
-            pentru validare.</p>
-        <button onclick="startImport()"
-            class="btn-primary text-white font-bold py-3 px-10 rounded shadow-lg shadow-blue-100 uppercase text-xs tracking-widest transition-all">
-            Lansează Importul <i class="fa-solid fa-play ml-2"></i>
-        </button>
     </div>
 
     <div class="flex flex-col items-center justify-center hidden" id="import-loading">
-        <div class="relative mb-8">
-            <div class="w-24 h-24 border-4 border-[#f1f3fa] border-t-[#727cf5] rounded-full animate-spin"></div>
-            <div class="absolute inset-0 flex items-center justify-center">
-                <i class="fa-solid fa-cloud-download text-[#727cf5] text-2xl animate-bounce"></i>
+        <div class="relative mb"; style="--mb:8">
+            <div class="w h border border-t rounded-full animate-spin"
+                style="--w:24; --h:24; --border:4; --border-color: #f1f3fa; --border-t-color: #727cf5"></div>
+            <div class="absolute inset flex items-center justify-center" style="--inset:0">
+                <i class="fa-solid fa-cloud-download text text-2xl animate-bounce" style="--color:#727cf5"></i>
             </div>
         </div>
 
@@ -76,27 +81,29 @@ require 'common/layout-begin.php'; ?>
             </p>
         </div>
 
-        <div class="mt-8 text-center">
-            <div class="w-72 h-1.5 bg-[#f1f3fa] rounded-full overflow-hidden shadow-sm">
-                <div id="progress-bar" class="bg-[#727cf5] h-full shadow-[0_0_10px_rgba(114,124,245,0.5)] transition-all duration-700 ease-out"
-                    :style="{ width: `${progress}%` }"></div>
+        <div class="mt text-center" style="--mt: 8">
+            <div class="w h bg rounded-full overflow-hidden shadow-sm" style="--bg:#f1f3fa; --w:72; --h:1.5">
+                <div id="progress-bar" class="bg h-full shadow-[0_0_10px_rgba(114,124,245,0.5)] transition-all duration-700 ease-out"
+                    style="width: 50%; --bg:#727cf5"></div>
             </div>
-            <div class="flex justify-between items-center mt-3">
-                <span class="text-[10px] font-black text-[#727cf5] uppercase tracking-widest" id="progress-value">{{ progress }}% Completat</span>
-                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Sesiune: #{{ sessionId }}</span>
+            <div class="flex justify-between items-center mt" style="--mt:3">
+                <span class="text font-black uppercase tracking-widest" style="--font-size:10px; color: #727cf5" id="progress-value">100% Completat</span>
+                <span class="text font-bold text-gray-400 uppercase tracking-widest" style="--font-size:10px">Sesiune: #12345</span>
             </div>
         </div>
     </div>
 
     <div id="import-success" class="text-center animate-in fade-in zoom-in duration-300 hidden">
         <div
-            class="w-20 h-20 bg-[#0acf97]/10 text-[#0acf97] rounded-full flex items-center justify-center text-3xl mx-auto mb-6">
+            class="w h bg bg-[#0acf97]/10 text rounded-full flex items-center justify-center text-3xl mx-auto mb-6"
+            style="--w:20; --h:20; --bg:#0acf971a; --color: #0acf97; --mb:6">
             <i class="fa-solid fa-check-double"></i>
         </div>
-        <h2 class="text-xl font-bold text-gray-700 mb-2">Import Finalizat!</h2>
-        <p class="text-gray-500 mb-8 text-sm">Datele au fost încărcate în tabelele temporare și sunt gata de mapare.</p>
+        <h2 class="text-xl font-bold text-gray-700 mb" style="-mb:2">Import Finalizat!</h2>
+        <p class="text-gray-500 mb text-sm" style="--mb:8">Datele au fost încărcate în tabelele temporare și sunt gata de mapare.</p>
         <button @click="emit('next')"
-            class="btn-primary text-white font-bold py-3 px-10 rounded shadow-lg shadow-blue-100 uppercase text-xs tracking-widest transition-all">
+            class="btn btn-primary text-white font-bold py px rounded shadow-lg shadow-blue-100 uppercase text-xs tracking-widest transition-all"
+            style="--py:3; --px: 10">
             Mergi la Bulk Management <i class="fa-solid fa-arrow-right ml-2"></i>
         </button>
     </div>

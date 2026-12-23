@@ -28,6 +28,6 @@ require 'common/layout-begin.php'; ?>
 </div>
 
 
-<a href="?route=logout">Logout</a>
+<a href="/logout">Logout</a>
 
 <?php require 'common/layout-end.php'; ?>

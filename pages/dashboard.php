@@ -6,6 +6,6 @@
 
 <p>Bine ai venit <?= htmlspecialchars($email) ?></p>
 
-<a href="?route=logout">Logout</a>
+<a href="/logout">Logout</a>
 
 <?php require 'common/layout-end.php'; ?>

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link href="../../css/main.css" rel="stylesheet">
+    <link href="../../css/components.css" rel="stylesheet">
     <link href="../../css/spacing.css" rel="stylesheet">
     <link href="../../css/backgrounds.css" rel="stylesheet">
     <link href="../../css/typography.css" rel="stylesheet">
@@ -15,9 +16,12 @@
     <link href="../../css/borders.css" rel="stylesheet">
     <link href="../../css/layout.css" rel="stylesheet">
     <link href="../../css/effects.css" rel="stylesheet">
-    <link href="../../css/components.css" rel="stylesheet">
     <link href="../../css/utilities.css" rel="stylesheet">
+    <link href="../../css/transitions_and_animations.css" rel="stylesheet">
     <link href="../../css/base.css" rel="stylesheet">
+
+    <link href="../../css/solid.css" rel="stylesheet">
+    <link href="../../css/fontawesome.min.css" rel="stylesheet">
 
     <?php if (isset($scripts)): ?>
         <?php foreach ($scripts as $script): ?>
@@ -52,7 +56,7 @@
     </header>
     <?php require 'menu.php' ?>
     <div class="ml" style="--ml: 65">
-        <div class="my px font-size color" style="--my: 7; --px: 6; --font-size: 0.9rem; --color: #4c4c5c">
+        <div class="my px text" style="--my: 7; --px: 6; --font-size: 0.9rem; --color: #4c4c5c">
             <div class="float-right">
                 <ol class="flex">
                     <?php foreach ($breadcrumbs as $k => $item): ?>
@@ -72,4 +76,4 @@
             </div>
             <h4 class="font-size font-bold text-inherit" style="--font-size: 18px"><?php echo htmlspecialchars($layout_title) ?></h4>
         </div>
-        <main class="my px font-size color" style="--my: 7; --px: 6; --font-size: 0.9; --color: #4c4c5c">
+        <main class="my px font-size text" style="--my: 7; --px: 6; --font-size: 0.9; --color: #4c4c5c">

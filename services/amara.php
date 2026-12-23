@@ -24,3 +24,15 @@ function get_hotels(): array
 
     return $records;
 }
+
+function amara_get_offers(bool $simulateDelay = true): array
+{
+    $file = __DIR__ . '/../to_data/amara/offers.json';
+    $json = file_get_contents($file);
+    // Simulăm timpul de răspuns al API-ului.
+    if ($simulateDelay) {
+        sleep(3);
+    }
+
+    return json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+}

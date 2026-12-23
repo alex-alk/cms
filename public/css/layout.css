@@ -1,12 +1,24 @@
+/* position */
+.fixed {
+  position: fixed;
+}
+.relative {
+  position: relative;
+}
+
+/* top / right / bottom / left */
+.inset {
+  inset: calc(var(--inset) * var(--spacing))
+}
+
+
 .absolute {
   position: absolute;
 }
 .block {
   display: block;
 }
-.fixed {
-  position: fixed;
-}
+
 .flex {
   display: flex;
 }

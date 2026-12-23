@@ -1,0 +1,47 @@
+{
+  "note": "Date fictive pentru simularea ofertelor Amara.",
+  "provider": "amara",
+  "data_type": "offers",
+  "version": 1,
+  "offers": [
+    {
+      "external_id": "AMR-OFF-001",
+      "hotel_external_id": "AMR-10001",
+      "hotel_name": "Sunrise Paradise Resort",
+      "destination": "Antalya",
+      "departure_city": "București",
+      "departure_date": "2027-06-12",
+      "return_date": "2027-06-19",
+      "board": "All inclusive",
+      "room_type": "Double",
+      "price": 1290.00,
+      "currency": "EUR"
+    },
+    {
+      "external_id": "AMR-OFF-002",
+      "hotel_external_id": "AMR-10002",
+      "hotel_name": "Blue Horizon Palace",
+      "destination": "Belek",
+      "departure_city": "Cluj-Napoca",
+      "departure_date": "2027-07-03",
+      "return_date": "2027-07-10",
+      "board": "Ultra all inclusive",
+      "room_type": "Double",
+      "price": 1640.00,
+      "currency": "EUR"
+    },
+    {
+      "external_id": "AMR-OFF-003",
+      "hotel_external_id": "AMR-10001",
+      "hotel_name": "Sunrise Paradise Resort",
+      "destination": "Antalya",
+      "departure_city": "București",
+      "departure_date": "2027-08-14",
+      "return_date": "2027-08-21",
+      "board": "All inclusive",
+      "room_type": "Family",
+      "price": 1890.00,
+      "currency": "EUR"
+    }
+  ]
+}

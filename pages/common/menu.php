@@ -53,7 +53,7 @@ const menu = [
                 'items' => [
                     [
                         'label' => 'Căutare oferte',
-                        'href' => '?route=offer-search'
+                        'href' => '/offer-search'
                     ]
                 ]
             ],
@@ -73,7 +73,7 @@ const menu = [
 ?>
 
 <aside
-    class="h-full flex flex-col fixed w top color bg shadow" style="--top:0; --bg: white; --w: 65; --color: #6c757d; --shadow: 0px 0px 35px 0px rgba(154, 161, 171, 0.15)">
+    class="h-full flex flex-col fixed w top text bg shadow" style="--top:0; --bg: white; --w: 65; --color: #6c757d; --shadow: 0px 0px 35px 0px rgba(154, 161, 171, 0.15)">
     <a href="/" class="items-center h flex justify-center" style="--h: 17.5">
         <img src="/img/logo.png" class="h" style="--h: 5" />
     </a>

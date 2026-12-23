@@ -24,12 +24,12 @@ $route = $_GET['route'] ?? 'home';
 
 if ($isPost) {
     $protectedRoutes = [
-        'offer-search' => ['../controllers/offer-search-controller.php', 'offer_search'],
         'import-geography' => ['../controllers/import-geography-controller.php','import'],
         'import-hotels' => ['../controllers/import-hotels-controller.php','import'],
     ];
 } else {
     $protectedRoutes = [
+        'offer-search' => ['../controllers/offer-search-controller.php', 'offer_search'],
         'dashboard' => '../controllers/dashboard-controller.php',
         'countries-catalog' => '../controllers/catalog-countries-controller.php',
         'hotels-import' => ['../controllers/hotels-import-controller.php', 'index'],
@@ -43,6 +43,9 @@ if ($isPost) {
 }
 
 $freeRoutes = [
+    'logout' => '../controllers/logout-controller.php',
+    'offer-stream' => '../controllers/offer-stream-controller.php',
+    'client-offers' => '../controllers/client-offers-controller.php',
     'migrate' => '../controllers/migrate-controller.php',
     'login' => '../controllers/login-controller.php',
     'register' => '../controllers/register-controller.php',
@@ -84,7 +87,7 @@ require '../404.php';
 
 //     case 'logout':
 //         logout_user();
-//         header("Location: ?route=login");
+//         header("Location: /login");
 //         exit;
 
 //     case 'dashboard':

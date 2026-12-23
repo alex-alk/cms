@@ -1,3 +1,14 @@
+/* border-width */
+.border {
+  border-width: calc(var(--border) * 1px);
+  border-color: var(--border-color, currentColor);
+}
+
+.border-t {
+  border-top-width: calc(var(--border-t, var(--border)) * 1px);
+  border-top-color: var(--border-t-color, currentColor);
+}
+
 .border-none {
   border-style: none;
 }
@@ -6,4 +17,7 @@
 }
 .border-t-width {
   border-top-width: calc(var(--border-top-width, 1) * 1px);
+}
+.rounded-full {
+  border-radius: calc(infinity * 1px);
 }

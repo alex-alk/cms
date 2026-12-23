@@ -1,8 +1,8 @@
 <?php
 require 'database/connection.php';
+$pdo = get_PDO();
 
-$sql = 
-    'CREATE TABLE IF NOT EXISTS catalog_countries (
+$sql = 'CREATE TABLE IF NOT EXISTS catalog_countries (
         id INT AUTO_INCREMENT PRIMARY KEY,
         cc CHAR(2) NOT NULL,
         name VARCHAR(255) NOT NULL,

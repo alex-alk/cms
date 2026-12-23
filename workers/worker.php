@@ -12,7 +12,7 @@ require __DIR__ . '/../helpers/import-progress.php';
 // Identificăm procesul worker.
 $workerId = gethostname() . '-' . getmypid();
 
-echo "VTravel Worker started: {$workerId}\n";
+echo "ATravel Worker started: {$workerId}\n";
 
 while (true) {
     try {

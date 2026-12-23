@@ -1,18 +1,68 @@
+.text {
+  color: var(--color);
+  font-size: var(--font-size);
+}
+
+/* font-size */
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.text-2xl {
+    font-size: 1.5rem;
+    line-height: 2rem;
+}
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+.text-xs {
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
+.text-xl {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+}
+
+/* font-weight */
+.font-black {
+  font-weight: 900;
+}
+
+/* letter-spacing */
+.tracking-widest {
+  letter-spacing: 0.1em;
+}
+
+/* color */
+.text-gray-700 {
+  color: oklch(37.3% 0.034 259.733);
+}
+.text-gray-400 {
+  color: oklch(70.7% 0.022 261.325);
+}
+.text-gray-500 {
+  color: oklch(55.1% 0.027 264.364)
+}
+
+
+
+
 .font-bold {
   font-weight: 700;
 }
 .font-size {
   font-size: var(--font-size);
 }
-.color {
-  color: var(--color);
-}
+
 .list-none {
   list-style-type: none;
 }
 .line-height {
   line-height: calc(var(--line-height) * var(--spacing));
 }
+
 .text-center {
   text-align: center;
 }
