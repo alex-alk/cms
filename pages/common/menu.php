@@ -54,6 +54,10 @@ const menu = [
                     [
                         'label' => 'Căutare oferte',
                         'href' => '/offer-search'
+                    ],
+                    [
+                        'label' => 'Import plecări',
+                        'href' => '/import-departures'
                     ]
                 ]
             ],

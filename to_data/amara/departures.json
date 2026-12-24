@@ -1,0 +1,11 @@
+{
+  "provider": "amara",
+  "data_type": "departures",
+  "departures": [
+    {"external_id":"AMR-DEP-001","departure_city":"București","arrival_city":"Antalya","departure_date":"2027-06-12","nights":7},
+    {"external_id":"AMR-DEP-002","departure_city":"Cluj-Napoca","arrival_city":"Belek","departure_date":"2027-07-03","nights":7},
+    {"external_id":"AMR-DEP-003","departure_city":"București","arrival_city":"Antalya","departure_date":"2027-08-14","nights":7},
+    {"external_id":"AMR-DEP-004","departure_city":"București","arrival_city":"Antalya","departure_date":"2027-06-12","nights":10},
+    {"external_id":"AMR-DEP-005","departure_city":"Cluj-Napoca","arrival_city":"Belek","departure_date":"2027-07-17","nights":5}
+  ]
+}

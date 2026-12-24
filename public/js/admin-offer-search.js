@@ -101,6 +101,16 @@
                 empty.hidden = false;
             }
         });
+        stream.addEventListener('invalid', event => {
+            if (active !== stream) return;
+            stream.close();
+            active = null;
+            status.replaceChildren();
+            const message = document.createElement('span');
+            message.className = 'admin-provider-badge failed';
+            message.textContent = JSON.parse(event.data).message;
+            status.append(message);
+        });
         stream.onerror = () => {
             if (active !== stream) return;
             stream.close();

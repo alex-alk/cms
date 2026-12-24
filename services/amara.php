@@ -36,3 +36,10 @@ function amara_get_offers(bool $simulateDelay = true): array
 
     return json_decode($json, true, 512, JSON_THROW_ON_ERROR);
 }
+
+function amara_get_departures(): array
+{
+    $json = file_get_contents(__DIR__ . '/../to_data/amara/departures.json');
+    sleep(3);
+    return json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+}

@@ -25,6 +25,7 @@ $route = $_GET['route'] ?? 'home';
 if ($isPost) {
     $protectedRoutes = [
         'import-geography' => ['../controllers/import-geography-controller.php','import'],
+        'import-departures' => ['../controllers/import-departures-controller.php', 'import'],
         'import-hotels' => ['../controllers/import-hotels-controller.php','import'],
     ];
 } else {
@@ -36,6 +37,7 @@ if ($isPost) {
         'to-download-hotels' => ['../controllers/to-controller.php', 'download_hotels'],
         'to-download-geography' => ['../controllers/to-controller.php','download_geography'],
         'import-geography' => ['../controllers/import-geography-controller.php','index'],
+        'import-departures' => ['../controllers/import-departures-controller.php', 'index'],
         'countries-mapping' => ['../controllers/countries-mapping-controller.php','index'],
         'provider-countries' => ['../controllers/provider-countries-controller.php','index'],
         'import-hotels' => ['../controllers/import-hotels-controller.php','index'],

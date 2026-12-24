@@ -9,6 +9,8 @@ $escape = fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     <title>Rezultatele căutării | ATravel</title>
     <link rel="stylesheet" href="/css/client-offers.css?v=<?= filemtime(__DIR__ . '/../public/css/client-offers.css') ?>">
     <script src="/js/client-offers.js?v=<?= filemtime(__DIR__ . '/../public/js/client-offers.js') ?>" defer></script>
+    <script src="/js/departure-picker.js?v=<?= filemtime(__DIR__ . '/../public/js/departure-picker.js') ?>" defer></script>
+    <link rel="stylesheet" href="/css/departure-picker.css?v=<?= filemtime(__DIR__ . '/../public/css/departure-picker.css') ?>">
 </head>
 <body>
     <header class="site-header">
@@ -26,7 +28,7 @@ $escape = fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
                 <label>Destinație
                     <select name="destination">
                         <option value="">Toate destinațiile</option>
-                        <?php foreach (array_keys($destinations) as $destination): ?>
+                        <?php foreach ($searchDestinations as $destination): ?>
                             <option value="<?= $escape($destination) ?>" <?= $filters['destination'] === $destination ? 'selected' : '' ?>><?= $escape($destination) ?></option>
                         <?php endforeach ?>
                     </select>
@@ -34,24 +36,30 @@ $escape = fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
                 <label>Oraș de plecare
                     <select name="departure_city">
                         <option value="">Toate orașele</option>
-                        <?php foreach (array_keys($cities) as $city): ?>
+                        <?php foreach ($searchCities as $city): ?>
                             <option value="<?= $escape($city) ?>" <?= $filters['departure_city'] === $city ? 'selected' : '' ?>><?= $escape($city) ?></option>
                         <?php endforeach ?>
                     </select>
                 </label>
-                <label>Data plecării
-                    <input type="date" name="departure_date" value="<?= $escape($filters['departure_date']) ?>">
-                </label>
+                <?php
+                $departureFormId = 'offer-form';
+                require __DIR__ . '/common/departure-date.php';
+                ?>
                 <label>Durata sejurului
                     <select name="duration">
                         <option value="">Orice durată</option>
-                        <?php foreach ([3, 5, 7, 10, 14] as $duration): ?>
+                        <?php foreach ($availableNights as $duration): ?>
                             <option value="<?= $duration ?>" <?= $filters['duration'] === (string) $duration ? 'selected' : '' ?>><?= $duration ?> nopți</option>
                         <?php endforeach ?>
                     </select>
                 </label>
                 <button class="primary-button" type="submit">Caută oferte</button>
             </form>
+            <?php if ($availabilityError !== ''): ?>
+                <p role="status">Datele de plecare nu sunt disponibile momentan.</p>
+            <?php elseif (!$departureAvailability): ?>
+                <p role="status">Nu există plecări disponibile momentan.</p>
+            <?php endif ?>
         </div>
     </section>
 
@@ -63,7 +71,7 @@ $escape = fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
             <p class="empty-state" role="alert"><?= $escape($error) ?></p>
         <?php else: ?>
             <div class="destination-grid">
-                <?php foreach (array_keys($destinations) as $destination): ?>
+                <?php foreach ($searchDestinations as $destination): ?>
                     <a class="destination-tile" data-destination="<?= $escape($destination) ?>"
                         href="/client-offers?<?= $escape(http_build_query(['search' => 1, 'destination' => $destination])) ?>">
                         <img src="<?= $escape(atravel_destination_photo($destination)) ?>" alt="" loading="lazy">

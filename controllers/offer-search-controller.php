@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../helpers/client-offers.php';
+require_once __DIR__ . '/../helpers/departure-availability.php';
 
 function offer_search(): void
 {
@@ -14,6 +15,11 @@ function offer_search(): void
     $offers = [];
     $destinations = [];
     $departureCities = [];
+    [$departureAvailability, $availabilityError] = atravel_departure_availability();
+    if ($searched && !atravel_departure_filter_valid($departureAvailability, $filters)) {
+        $error = $availabilityError !== '' ? $availabilityError : 'Data sau durata selectată nu este disponibilă pentru această rută.';
+    }
+    [$dateOptions, $availableNights] = atravel_departure_choices($departureAvailability, $filters);
 
     if ($searched && $filters['departure_date'] !== '') {
         $date = DateTimeImmutable::createFromFormat('!Y-m-d', $filters['departure_date']);
@@ -21,7 +27,7 @@ function offer_search(): void
             $error = 'Data plecării nu este validă.';
         }
     }
-    if ($searched && $filters['duration'] !== '' && !in_array($filters['duration'], ['3', '5', '7', '10', '14'], true)) {
+    if ($searched && $filters['duration'] !== '' && !in_array($filters['duration'], array_map('strval', $availableNights), true)) {
         $error = 'Durata sejurului nu este validă.';
     }
 
@@ -31,16 +37,14 @@ function offer_search(): void
             $file = __DIR__ . '/../to_data/' . $provider . '/offers.json';
             $data = json_decode(file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
             foreach ($data['offers'] as $offer) {
-                $destinations[] = $offer['destination'];
-                $departureCities[] = $offer['departure_city'];
                 $offer = atravel_prepare_offer($offer, $provider);
                 if ($searched && $error === '' && atravel_offer_matches($offer, $filters)) {
                     $offers[] = $offer;
                 }
             }
         }
-        $destinations = array_values(array_unique($destinations));
-        $departureCities = array_values(array_unique($departureCities));
+        $destinations = array_values(array_unique(array_column($departureAvailability, 'arrival_city')));
+        $departureCities = array_values(array_unique(array_column($departureAvailability, 'departure_city')));
         sort($destinations);
         sort($departureCities);
         usort($offers, fn($a, $b) => [$a['departure_date'], $a['price']] <=> [$b['departure_date'], $b['price']]);

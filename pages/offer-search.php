@@ -34,7 +34,7 @@ require __DIR__ . '/common/layout-begin.php';
             <?php foreach ([
                 'destination' => ['Destinație', $destinations],
                 'departure_city' => ['Oraș de plecare', $departureCities],
-                'duration' => ['Durata sejurului', ['3', '5', '7', '10', '14']]
+                'duration' => ['Durata sejurului', array_map('strval', $availableNights)]
             ] as $key => [$label, $options]): ?>
                 <div>
                     <label class="label" for="offer-<?= $key ?>"><?= $label ?></label>
@@ -49,17 +49,21 @@ require __DIR__ . '/common/layout-begin.php';
                     </select>
                 </div>
             <?php endforeach ?>
-            <div>
-                <label class="label" for="offer-departure_date">Data plecării</label>
-                <input class="input" id="offer-departure_date" name="departure_date" type="date"
-                    value="<?= htmlspecialchars($filters['departure_date'], ENT_QUOTES, 'UTF-8') ?>">
-            </div>
+            <?php
+            $departureFormId = 'admin-offer-form';
+            require __DIR__ . '/common/departure-date.php';
+            ?>
         </div>
         <div class="offer-actions">
             <button type="submit" name="search" value="1" class="btn btn-primary">Caută oferte</button>
             <a href="/offer-search">Resetează filtrele</a>
         </div>
     </form>
+    <?php if ($availabilityError !== ''): ?>
+        <p role="status"><?= htmlspecialchars($availabilityError, ENT_QUOTES, 'UTF-8') ?> <a href="/import-departures">Import plecări</a></p>
+    <?php elseif (!$departureAvailability): ?>
+        <p role="status">Nu există plecări importate. <a href="/import-departures">Importă plecări</a></p>
+    <?php endif ?>
 </section>
 
 <section class="card">
@@ -106,4 +110,6 @@ require __DIR__ . '/common/layout-begin.php';
     @media (prefers-reduced-motion: reduce) { .admin-provider-badge.pending::before { animation: none; } }
 </style>
 <script src="/js/admin-offer-search.js?v=<?= filemtime(__DIR__ . '/../public/js/admin-offer-search.js') ?>" defer></script>
+<script src="/js/departure-picker.js?v=<?= filemtime(__DIR__ . '/../public/js/departure-picker.js') ?>" defer></script>
+<link rel="stylesheet" href="/css/departure-picker.css?v=<?= filemtime(__DIR__ . '/../public/css/departure-picker.css') ?>">
 <?php require __DIR__ . '/common/layout-end.php'; ?>

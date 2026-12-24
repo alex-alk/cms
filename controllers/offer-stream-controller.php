@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../helpers/curl-multi-fake.php';
 require_once __DIR__ . '/../helpers/client-offers.php';
+require_once __DIR__ . '/../helpers/departure-availability.php';
 require_once __DIR__ . '/../services/amara.php';
 require_once __DIR__ . '/../services/tui.php';
 
@@ -27,6 +28,14 @@ function atravel_send_event(string $event, array $data): void
 $filters = [];
 foreach (['destination', 'departure_city', 'departure_date', 'duration', 'board', 'max_price'] as $key) {
     $filters[$key] = is_string($_GET[$key] ?? null) ? trim($_GET[$key]) : '';
+}
+
+if ($filters['departure_date'] !== '' || $filters['duration'] !== '') {
+    [$availability, $availabilityError] = atravel_departure_availability();
+    if ($availabilityError !== '' || !atravel_departure_filter_valid($availability, $filters)) {
+        atravel_send_event('invalid', ['message' => 'Data sau durata selectată nu este disponibilă pentru această rută.']);
+        return;
+    }
 }
 
 // Întârzierile sunt independente și pot fi ajustate pentru testare.

@@ -97,6 +97,17 @@
             empty.hidden = total > 0;
         });
 
+        stream.addEventListener('invalid', event => {
+            if (activeStream !== stream) return;
+            stream.close();
+            activeStream = null;
+            status.replaceChildren();
+            const message = document.createElement('span');
+            message.className = 'provider-state failed';
+            message.textContent = JSON.parse(event.data).message;
+            status.append(message);
+        });
+
         stream.onerror = () => {
             if (activeStream !== stream) return;
             stream.close();
@@ -127,6 +138,7 @@
                 form.elements.max_price.value = '';
                 form.elements.board.value = '';
                 sort.value = 'price';
+                form.elements.destination.dispatchEvent(new Event('change', {bubbles: true}));
                 startSearch();
                 results.scrollIntoView({behavior: 'smooth', block: 'start'});
             });

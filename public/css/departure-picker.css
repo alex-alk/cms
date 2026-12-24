@@ -1,0 +1,42 @@
+.departure-picker { position: relative; min-width: 0; }
+.departure-date-label { display: block; font-weight: 800; margin-bottom: 5px; }
+.departure-date-button {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid #c9d4df;
+    border-radius: 6px;
+    background: white;
+    color: #20374d;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+.departure-date-button:disabled { background: #edf0f3; color: #657587; cursor: not-allowed; }
+.departure-calendar {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 50;
+    width: 280px;
+    max-width: 85vw;
+    margin-top: 5px;
+    padding: 12px;
+    border: 1px solid #d5dfe8;
+    border-radius: 10px;
+    background: white;
+    color: #20374d;
+    box-shadow: 0 8px 24px rgba(17, 55, 95, .18);
+}
+.departure-calendar[hidden], .departure-date-select[hidden] { display: none !important; }
+.calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.departure-calendar button { border: 0; border-radius: 5px; background: transparent; color: #164b87; cursor: pointer; font: inherit; }
+.calendar-header button { width: 30px; height: 30px; font-size: 1.3rem; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; text-align: center; }
+.calendar-weekday { font-size: .75rem; font-weight: 800; color: #526579; padding: 4px 0; }
+.calendar-grid button { min-height: 30px; padding: 3px; font-size: .88rem; font-weight: 800; }
+.departure-calendar button:not(:disabled):hover { background: #e6eff9; }
+.departure-calendar button:disabled { color: #aab3bd; cursor: not-allowed; }
+.departure-calendar .calendar-selected { background: #164b87; color: white; }
+.departure-calendar .calendar-clear { margin-top: 8px; padding: 5px 8px; font-size: .85rem; }
