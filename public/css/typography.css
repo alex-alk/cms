@@ -46,7 +46,10 @@
   color: oklch(55.1% 0.027 264.364)
 }
 
-
+/* vertical-align */
+.align-middle {
+  vertical-align: middle;
+}
 
 
 .font-bold {
@@ -59,8 +62,8 @@
 .list-none {
   list-style-type: none;
 }
-.line-height {
-  line-height: calc(var(--line-height) * var(--spacing));
+.leading {
+  line-height: calc(var(--leading) * var(--spacing));
 }
 
 .text-center {
@@ -70,7 +73,7 @@
   text-align: left;
 }
 .tracking-wider {
-  letter-spacing: 0.05rem;
+  letter-spacing: 0.05em;
 }
 .uppercase {
   text-transform: uppercase;
