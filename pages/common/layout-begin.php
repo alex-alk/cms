@@ -31,7 +31,7 @@
     <?php endif ?>
 </head>
 
-<body class="background leading" style="--leading: 4.1625">
+<body class="background leading" style="--leading: 1.5">
     <header class="ml pl sm:ml bg" style="--ml: 65; --pl: 3; --sm-ml: 10; --bg: white">
 
         <div class="flex h items-center" style="--h: 17.5">
