@@ -26,6 +26,10 @@
     <link href="../../css/solid.css" rel="stylesheet">
     <link href="../../css/fontawesome.min.css" rel="stylesheet">
 
+    <?php foreach ($styles ?? [] as $style): ?>
+        <link href="<?= htmlspecialchars($style, ENT_QUOTES, 'UTF-8') ?>" rel="stylesheet">
+    <?php endforeach; ?>
+
     <?php if (isset($scripts)): ?>
         <?php foreach ($scripts as $script): ?>
             <script src="<?= $script ?>" defer></script>

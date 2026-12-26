@@ -31,7 +31,8 @@ if ($isPost) {
 } else {
     $protectedRoutes = [
         'offer-search' => ['../controllers/offer-search-controller.php', 'offer_search'],
-        'dashboard' => '../controllers/dashboard-controller.php',
+        'home' => ['../controllers/dashboard-controller.php', 'index'],
+        'dashboard' => ['../controllers/dashboard-controller.php', 'index'],
         'countries-catalog' => '../controllers/catalog-countries-controller.php',
         'hotels-import' => ['../controllers/hotels-import-controller.php', 'index'],
         'to-download-hotels' => ['../controllers/to-controller.php', 'download_hotels'],
