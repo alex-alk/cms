@@ -10,7 +10,15 @@
 .inset {
   inset: calc(var(--inset) * var(--spacing))
 }
-
+.top-1\/2 {
+  top: 50%;
+}
+.right {
+  right: calc(var(--right, 0) * var(--spacing));
+}
+.left {
+  left: calc(var(--left, 0) * var(--spacing));
+}
 
 .absolute {
   position: absolute;
@@ -40,15 +48,6 @@
 .inline-flex {
   display: inline-flex;
 }
-.left {
-  left: calc(var(--left, 0) * var(--spacing));
-}
 .overflow-hidden {
   overflow: hidden;
-}
-.right {
-  right: calc(var(--right, 0) * var(--spacing));
-}
-.top {
-  top: calc(var(--top, 0) * var(--spacing));
 }
