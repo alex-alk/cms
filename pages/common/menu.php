@@ -2,10 +2,10 @@
 
 const menu = [
     [
-        'label' => 'Navigation',
+        'label' => 'Geography',
     ],
     [
-        'label' => 'Dashboards',
+        'label' => 'Master',
         'icon' => 'uil-home-alt',
         'items' => [
             [
@@ -19,10 +19,7 @@ const menu = [
         ]
     ],
     [
-        'label' => 'Apps'
-    ],
-    [
-        'label' => 'Calendar',
+        'label' => 'Provider',
         'icon' => 'uil-home-alt',
         'items' => [
             [
@@ -32,7 +29,7 @@ const menu = [
         ]
     ],
     [
-        'label' => 'Chat',
+        'label' => 'Import',
         'icon' => 'uil-home-alt',
         'items' => [
             [
@@ -74,78 +71,6 @@ const menu = [
     ]  
     
 ];
-
-// const menu = [
-//     [
-//         'label' => 'Geography',
-//     ],
-//     [
-//         'label' => 'Master',
-//         'icon' => 'uil-home-alt',
-//         'items' => [
-//             [
-//                 'label' => 'Countries',
-//                 'href' => '/master-countries'
-//             ],
-//             [
-//                 'label' => 'Ecommerce',
-//                 'href' => '/provider-countries'
-//             ]
-//         ]
-//     ],
-//     [
-//         'label' => 'Provider',
-//         'icon' => 'uil-home-alt',
-//         'items' => [
-//             [
-//                 'label' => 'Countries',
-//                 'href' => '/provider-countries'
-//             ]
-//         ]
-//     ],
-//     [
-//         'label' => 'Import',
-//         'icon' => 'uil-home-alt',
-//         'items' => [
-//             [
-//                 'label' => 'Start import',
-//                 'href' => '/import-geography'
-//             ],
-//             [
-//                 'label' => 'History',
-//                 'href' => '/import-history'
-//             ]
-//         ]
-//     ],
-//     [
-//         'label' => 'Products',
-//     ],
-//     [
-//         'label' => 'Offers',
-//         'icon' => 'uil-home-alt',
-//         'items' => [
-//             [
-//                 'label' => 'Căutare oferte',
-//                 'href' => '/offer-search'
-//             ],
-//             [
-//                 'label' => 'Import plecări',
-//                 'href' => '/import-departures'
-//             ]
-//         ]
-//     ],
-//     [
-//         'label' => 'Hotels',
-//         'icon' => 'uil-home-alt',
-//         'items' => [
-//             [
-//                 'label' => 'Import',
-//                 'href' => '/import-hotels'
-//             ]
-//         ]
-//     ]  
-    
-// ];
 ?>
 
 <aside

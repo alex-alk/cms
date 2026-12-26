@@ -21,6 +21,7 @@
     <link href="../../css/transforms.css" rel="stylesheet">
     <link href="../../css/transitions_and_animations.css" rel="stylesheet">
     <link href="../../css/base.css" rel="stylesheet">
+    <link href="/css/admin-profile.css?v=<?= filemtime(__DIR__ . '/../../public/css/admin-profile.css') ?>" rel="stylesheet">
 
     <link href="../../css/solid.css" rel="stylesheet">
     <link href="../../css/fontawesome.min.css" rel="stylesheet">
@@ -35,15 +36,13 @@
 <body class="background leading" style="--leading: 1.5">
     <header class="ml pl sm:ml bg" style="--ml: 65; --pl: 3; --sm-ml: 10; --bg: white">
 
-        <div class="flex h items-center" style="--h: 17.5">
+        <div class="admin-topbar-row flex h items-center" style="--h: 17.5">
             <button class="border-none w bg" style="--w: 15; --bg: transparent">
                 <svg class="w color" style="--w: 6;--color: #6c757d" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M18 18V20H6V18H18ZM21 11V13H3V11H21ZM18 4V6H6V4H18Z"></path>
                 </svg>
             </button>
-            <div class="relative">
-                
-            </div>
+            <?php require __DIR__ . '/user-profile.php'; ?>
         </div>
     </header>
     <?php require 'menu.php' ?>
