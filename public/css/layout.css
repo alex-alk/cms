@@ -5,6 +5,9 @@
 .relative {
   position: relative;
 }
+.sticky {
+  position: sticky;
+}
 
 /* top / right / bottom / left */
 .inset {
@@ -12,6 +15,9 @@
 }
 .top-1\/2 {
   top: 50%;
+}
+.top-0 {
+  top: 0;
 }
 .right {
   right: calc(var(--right, 0) * var(--spacing));

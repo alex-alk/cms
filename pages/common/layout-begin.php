@@ -42,17 +42,7 @@
                 </svg>
             </button>
             <div class="relative">
-                <span class="ri-search-line absolute text-xl left leading-9.5 text-[#6c757d]"
-                    style="--left: 2.5"></span>
-                <input
-                    type="search"
-                    class="color bg h pl"
-                    style="--bg: #f0f3f8; --h: 9.5; --pl: 10; --color: #6c757d"
-                    placeholder="Search..." />
-                <button class="bg color py px rounded-[0.15rem]"
-                    style="--bg: #727cf5; --py: 2; --px: 4; --color: white">
-                    Search
-                </button>
+                
             </div>
         </div>
     </header>

@@ -5,7 +5,7 @@ const menu = [
         'label' => 'Navigation',
     ],
     [
-        'label' => 'Dashboard',
+        'label' => 'Dashboards',
         'icon' => 'uil-home-alt',
         'items' => [
             [
@@ -149,20 +149,36 @@ const menu = [
 ?>
 
 <aside
-    class="h-full flex flex-col fixed w top text bg shadow" style="--top:0; --bg: white; --w: 65; --color: #6c757d; --shadow: 0px 0px 35px 0px rgba(154, 161, 171, 0.15)">
-    <a href="/" class="items-center block">
+    class="h-full flex flex-col fixed w top-0 text bg shadow" style="--bg: white; --w: 65; --color: #6c757d; --shadow: 0px 0px 35px 0px rgba(154, 161, 171, 0.15)">
+    <a href="/" class="items-center block  sticky top-0">
         <span class="block text-center" style="line-height:70px"><img src="/img/logo-hyper.png" class="h align-middle" style="--h: 5" /></span>
     </a>
-    <ul class="h-auto overflow-auto scrollbar flex-1 list-none ps" style="--ps: 0">
-        <?php foreach (menu as $top): ?>
+    <ul class="sidebar-menu h-auto overflow-auto scrollbar flex-1 list-none ps" style="--ps: 0">
+        <?php
+        $route = trim(is_string($_GET['route'] ?? null) ? $_GET['route'] : '', '/');
+        $activeMenuIndex = null;
+        if ($route !== '') {
+            foreach (menu as $index => $group) {
+                foreach ($group['items'] ?? [] as $child) {
+                    $href = trim((string) parse_url($child['href'] ?? '', PHP_URL_PATH), '/');
+                    if ($href === $route) {
+                        $activeMenuIndex = $index;
+                        break 2;
+                    }
+                }
+            }
+        }
+        ?>
+        <?php foreach (menu as $menuIndex => $top): ?>
+            <?php $isOpen = $menuIndex === $activeMenuIndex; ?>
 
             <?php if (!isset($top['items'])): ?>
                 <li class="font-bold tracking-wider uppercase px py p text" style="--px: 6.25; --py: 2.5; --pb: 2; --font-size: 11.1px"><?= $top['label'] ?></li>
             <?php else: ?>
                 <li class="text" style="--font-size: 0.9375rem">
                     <a
-                        class="p pb block items-center cursor-pointer relative text font-medium"
-                        style="--p: 2.5; --pb:2.5; --color:#727cf5"
+                        class="p pb block items-center cursor-pointer relative text <?= $isOpen ? 'menu-active' : '' ?>"
+                        style="--p: 2.5; --pb:2.5"
                         @click="item.open = !item.open"
                         onclick="c(this)"
                         <?php if (isset($top['href'])): ?><?= 'href="' . $top['href'] . '"' ?><?php endif ?>>
@@ -171,17 +187,22 @@ const menu = [
 
                         <span class="align-middle"><?= $top['label'] ?></span>
                         <?php if (isset($top['items'])): ?>
-                            <span class="fa-solid fa-angle-right text absolute leading top-1/2 -translate-1/2" style="--font-size:0.65rem; --leading:1.2rem; right:15px"></span>
+                            <span class="fa-solid fa-angle-right text absolute leading top-1/2 -translate-1/2 <?= $isOpen ? 'rotated' : '' ?>" style="--font-size:0.65rem; --leading:1.2rem; right:15px"></span>
                         <?php endif ?>
                     </a>
 
                     <!-------------- Subitems ---------->
-                    <div class="grid grid-rows transition-all duration" style="--grid-rows:0fr; --duration:300">
+                    <div class="grid grid-rows transition-all duration" style="--grid-rows:<?= $isOpen ? '1fr' : '0fr' ?>; --duration:300">
                         <ul class="pl mt overflow-hidden" style="--pl:11.25;--mt:-1.25">
                         <?php foreach ($top['items'] ??[] as $item): ?>
+                            <?php
+                            $itemHref = trim((string) parse_url($item['href'] ?? '', PHP_URL_PATH), '/');
+                            $itemIsActive = $isOpen && $route !== '' && $itemHref === $route;
+                            ?>
                             <li class="text" style="--font-size: 0.9375rem">
                                 <a
-                                    class="pt pb pl pr block items-center cursor-pointer relative text"
+                                    class="pt pb pl pr block items-center cursor-pointer relative text <?= $itemIsActive ? 'menu-active' : '' ?>"
+                                    <?= $itemIsActive ? 'aria-current="page"' : '' ?>
                                     style="--pt:1.5; --pb:1.5; --pl:3.75; --pr:3.75; --font-size:14.25px"
                                     @click="item.open = !item.open"
                                     onclick="c(this)"
@@ -205,13 +226,38 @@ const menu = [
     </ul>
 </aside>
 
+<style>
+    .sidebar-menu a {
+        transition: color 0.3s ease;
+    }
+
+    .sidebar-menu a:hover {
+        color: #727cf5 !important;
+    }
+
+    .menu-active {
+        color: #727cf5 !important;
+    }
+
+    .fa-angle-right {
+        transition: rotate 0.2s;
+    }
+
+    .fa-angle-right.rotated {
+        rotate: 90deg;
+    }
+
+</style>
+
 <script>
     const mainLinks = document.getElementsByClassName('$main-link');
 
     function c(el) {
         const div = el.nextElementSibling;
+        if (!div) return;
         const isOpen = div.style.getPropertyValue('--grid-rows') === '1fr';
 
         div.style.setProperty('--grid-rows', isOpen ? '0fr' : '1fr');
+        el.querySelector('.fa-angle-right')?.classList.toggle('rotated', !isOpen);
     }
 </script>
