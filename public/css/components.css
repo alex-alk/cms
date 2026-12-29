@@ -154,6 +154,7 @@
   opacity: 1;
 }
 
+/* buttons */
 .btn {
   box-shadow: var(--shadow);
   transition: all 200ms;
@@ -197,4 +198,24 @@
 
 .btn-danger:hover {
   --color-bg: var(--color-danger-hover);
+}
+
+/* tables */
+.table {
+  width: 100%;
+  border-color: #e5e8eb;
+}
+.table thead {
+  background-color: rgba(238,242,247,0.5);
+}
+
+.table > :not(caption) > * > * {
+    border-bottom-width: 1px;
+    padding: 0.95rem;
+    color: #6c757d;
+}
+.table thead tr th {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    text-align: inherit;
 }

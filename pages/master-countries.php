@@ -1,7 +1,6 @@
 <?php
 $layout_title = 'Master countries';
 $breadcrumbs = ['Geography', 'Master', 'Countries'];
-$scripts = ['/js/provider-countries.js'];
 
 require __DIR__ . '/common/layout-begin.php';
 ?>
@@ -27,7 +26,7 @@ require __DIR__ . '/common/layout-begin.php';
     </div>
 
     <table class="table mt-5" id="table">
-        <thead class="bg-light thead-sm">
+        <thead>
             <tr><th>Provider</th><th>Name</th><th>Country code</th></tr>
         </thead>
         <tbody>
