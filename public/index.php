@@ -42,6 +42,7 @@ if ($isPost) {
         'import-departures' => ['../controllers/import-departures-controller.php', 'index'],
         'countries-mapping' => ['../controllers/countries-mapping-controller.php','index'],
         'provider-countries' => ['../controllers/provider-countries-controller.php','index'],
+        'provider-countries-data' => ['../controllers/provider-countries-controller.php', 'provider_countries_data'],
         'import-hotels' => ['../controllers/import-hotels-controller.php','index'],
     ];
 }
