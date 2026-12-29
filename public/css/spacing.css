@@ -8,6 +8,18 @@
   margin-top: calc(7 * var(--spacing));
 }
 
+.mr-2 {
+  margin-right: calc(2 * var(--spacing));
+}
+
+.mt {
+  margin-top: calc(var(--mt, 0) * var(--spacing));
+}
+.mt-5 {
+  margin-top: calc(5 * var(--spacing));
+}
+
+
 .ml {
   margin-left: calc(var(--ml, 0) * var(--spacing));
 }
@@ -27,9 +39,7 @@
 .mr {
   margin-right: calc(var(--mr, 0) * var(--spacing));
 }
-.mt {
-  margin-top: calc(var(--mt, 0) * var(--spacing));
-}
+
 .my {
   margin-top: calc(var(--my, 0) * var(--spacing));
   margin-bottom: calc(var(--my, 0) * var(--spacing));

@@ -2,6 +2,9 @@
 .w {
   width: calc(var(--w) * var(--spacing));
 }
+.w-auto {
+  width: auto;
+}
 
 /* max-width */
 .max-w-xs{

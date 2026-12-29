@@ -6,6 +6,8 @@
   --color-secondary-hover: #646c74;
   --color-danger: #fa5c7c;
   --color-danger-hover: #e75573;
+
+  --body-color: #6c757d;
 }
 
 @font-face {

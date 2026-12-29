@@ -67,4 +67,4 @@
                 </ol>
             </div>
         </div>
-        <main class="px font-size text" style="--px: 6; --font-size: 0.9; --color: #4c4c5c">
+        <main class="px font-size text" style="--px: 6; --font-size: 0.9; olor: #4c4c5c">

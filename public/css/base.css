@@ -19,7 +19,7 @@ p {
 
 body {
   font-family: "Nunito", sans-serif;
-  color: #6c757d;
+  color: var(--body-color);
 }
 
 ol,
