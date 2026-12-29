@@ -1,3 +1,13 @@
+/* border-radius */
+/* .rounded-l {
+  border-top-left-radius: var(<custom-property>);
+  border-bottom-left-radius: var(<custom-property>);
+} */
+.rounded-l-sm {
+  border-top-left-radius: 0.25rem;
+  border-bottom-left-radius: 0.25rem;
+}
+
 /* border-width */
 .border {
   border-width: calc(var(--border) * 1px);

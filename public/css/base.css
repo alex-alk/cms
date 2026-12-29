@@ -19,6 +19,7 @@ p {
 
 body {
   font-family: "Nunito", sans-serif;
+  color: #6c757d;
 }
 
 ol,
@@ -31,4 +32,9 @@ table {
   text-indent: 0;
   border-color: inherit;
   border-collapse: collapse;
+}
+tbody, td, tfoot, th, thead, tr {
+    border-color: inherit;
+    border-style: solid;
+    border-width: 0px;
 }

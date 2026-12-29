@@ -4,9 +4,21 @@
 }
 
 /* font-size */
+.text-xxs {
+    font-size: 0.65rem;
+    line-height: 0.75rem;
+}
+.text-xs {
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
 .text-sm {
   font-size: 0.875rem;
   line-height: 1.25rem;
+}
+.text-xl {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
 }
 .text-2xl {
     font-size: 1.5rem;
@@ -15,14 +27,6 @@
 .text-3xl {
   font-size: 1.875rem;
   line-height: 2.25rem;
-}
-.text-xs {
-    font-size: 0.75rem;
-    line-height: 1rem;
-}
-.text-xl {
-    font-size: 1.25rem;
-    line-height: 1.75rem;
 }
 
 /* font-weight */

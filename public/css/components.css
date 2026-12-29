@@ -52,8 +52,10 @@
 }
 
 .input::placeholder {
-  color: rgb(108, 117, 125);
-  opacity: 0.8;
+  color: #8a969c;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
 }
 
 .input:focus {

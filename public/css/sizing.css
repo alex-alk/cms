@@ -1,3 +1,8 @@
+/* width */
+.w {
+  width: calc(var(--w) * var(--spacing));
+}
+
 /* max-width */
 .max-w-xs{
   max-width: 20rem;
@@ -11,9 +16,6 @@
 }
 .h-auto {
   height: auto;
-}
-.w {
-  width: calc(var(--w) * var(--spacing));
 }
 .max-w {
   max-width: calc(var(--max-w) * var(--spacing));

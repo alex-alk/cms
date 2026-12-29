@@ -1,3 +1,13 @@
+/* padding */
+.px {
+  padding-inline: calc(var(--spacing) * var(--px));
+}
+
+/* margin */
+.mt-7 {
+  margin-top: calc(7 * var(--spacing));
+}
+
 .ml {
   margin-left: calc(var(--ml, 0) * var(--spacing));
 }
@@ -41,10 +51,7 @@
 .pr {
   padding-right: calc(var(--pr, 0) * var(--spacing));
 }
-.px {
-  padding-left: calc(var(--px, 0) * var(--spacing));
-  padding-right: calc(var(--px, 0) * var(--spacing));
-}
+
 .ps {
   padding-inline-start: calc(var(--ps, 0) * var(--spacing));
 }

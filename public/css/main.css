@@ -8,8 +8,6 @@
   --color-danger-hover: #e75573;
 }
 
-
-
 @font-face {
   font-family: "Nunito";
   font-display: swap;
@@ -34,4 +32,47 @@
 
 .background {
   background-color: rgb(245, 246, 248);
+}
+
+/* tables */
+.table {
+  width: 100%;
+  border-color: #e5e8eb;
+}
+.table > :not(caption) > * > * {
+    border-bottom-width: 1px;
+    padding: 0.95rem;
+    color: #6c757d;
+}
+th {
+    text-align: inherit;
+}
+.thead-sm tr th {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+.bg-light {
+  background-color: rgba(238,242,247,0.5);
+}
+
+/* inputs */
+.form-control {
+    display: block;
+    width: 100%;
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.5;
+    appearance: none;
+    background-clip: padding-box;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid #e5e8eb;
+    border-radius: 0.25rem;
+    transition: none;
+}
+.form-control:focus {
+    color: 6c757d;
+    background-color: var(--ct-input-bg);
+    border-color: #e5e8eb;
+    outline: 0;
+    box-shadow: none;
 }

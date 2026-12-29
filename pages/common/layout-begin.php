@@ -51,24 +51,20 @@
     </header>
     <?php require 'menu.php' ?>
     <div class="ml" style="--ml: 65">
-        <div class="my px text" style="--my: 7; --px: 6; --font-size: 0.9rem; --color: #4c4c5c">
-            <div class="float-right">
-                <ol class="flex">
+        <div class="px text flex justify-between" style="--px: 6; --font-size: 0.9rem">
+            <h4 class="font-size font-bold" style="--font-size: 18px; line-height:75px"><?php echo htmlspecialchars($layout_title) ?></h4>
+            <div>
+                <ol class="flex" style="line-height: 75px;">
                     <?php foreach ($breadcrumbs as $k => $item): ?>
 
                         <li class="breadcrumb-item">
                             <span class="pr pl" style="--pl: 2; <?php if (count($breadcrumbs) > $k + 1): ?>--pr: 2;<?php endif ?> "><?php echo htmlspecialchars($item) ?></span>
+                            <?php if (count($breadcrumbs) > $k + 1): ?>
+                                <i class="fa-solid fa-angle-right text-xxs"></i>
+                            <?php endif ?>
                         </li>
-
-                        <?php if (count($breadcrumbs) > $k + 1): ?>
-                            <svg style="width: 1em;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#1f1f1f">
-                                <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" />
-                            </svg>
-                        <?php endif ?>
-
                     <?php endforeach ?>
                 </ol>
             </div>
-            <h4 class="font-size font-bold text-inherit" style="--font-size: 18px"><?php echo htmlspecialchars($layout_title) ?></h4>
         </div>
-        <main class="my px font-size text" style="--my: 7; --px: 6; --font-size: 0.9; --color: #4c4c5c">
+        <main class="px font-size text" style="--px: 6; --font-size: 0.9; --color: #4c4c5c">
