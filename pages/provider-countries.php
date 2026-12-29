@@ -5,10 +5,20 @@ require __DIR__ . '/common/layout-begin.php';
 ?>
 
 <div class="card">
-    <div class="mb" style="--mb:5">
+    <div class="flex items-center justify-between mb" style="--mb:5; gap: 12px; flex-wrap: wrap">
         <form id="country-search">
             <input id="country-query" type="search" class="input w" style="--w:49.5" placeholder="Search..." aria-label="Search">
         </form>
+        <label class="flex items-center" style="gap: 8px">
+            Rânduri pe pagină
+            <select id="country-page-size" class="select">
+                <option value="2">2</option>
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+            </select>
+        </label>
     </div>
     <table class="table" id="table">
         <thead class="bg-light thead-sm">
@@ -47,6 +57,7 @@ const tableBody = document.querySelector('#table tbody');
 const pagination = document.getElementById('table-pagination');
 const count = document.getElementById('table-count');
 const search = document.getElementById('country-query');
+const pageSize = document.getElementById('country-page-size');
 let currentPage = 1;
 let requestController;
 let searchTimer;
@@ -121,7 +132,13 @@ async function loadCountries(page = 1) {
     requestController?.abort();
     requestController = new AbortController();
     const controller = requestController;
-    const params = new URLSearchParams({ page: String(page), search: search.value.trim() });
+
+    const params = new URLSearchParams({
+        page: String(page),
+        page_size: pageSize.value,
+        search: search.value.trim()
+    });
+    
     showTableMessage('Se încarcă țările...');
     count.textContent = '';
     pagination.replaceChildren();
@@ -150,6 +167,10 @@ search.addEventListener('input', () => {
     requestController?.abort();
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => loadCountries(1), 300);
+});
+pageSize.addEventListener('change', () => {
+    clearTimeout(searchTimer);
+    loadCountries(1);
 });
 
 loadCountries();

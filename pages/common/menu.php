@@ -11,10 +11,6 @@ const menu = [
             [
                 'label' => 'Countries',
                 'href' => '/master-countries'
-            ],
-            [
-                'label' => 'Ecommerce',
-                'href' => '/provider-countries'
             ]
         ]
     ],
@@ -98,7 +94,7 @@ const menu = [
             <?php $isOpen = $menuIndex === $activeMenuIndex; ?>
 
             <?php if (!isset($top['items'])): ?>
-                <li class="font-bold tracking-wider uppercase px py p text" style="--px: 6.25; --py: 2.5; --pb: 2; --font-size: 11.1px"><?= $top['label'] ?></li>
+                <li class="font-bold tracking-wider uppercase px py text" style="--px: 6.25; --py: 2.5; --pb: 2; --font-size: 11.1px"><?= $top['label'] ?></li>
             <?php else: ?>
                 <li class="text" style="--font-size: 0.9375rem">
                     <a
