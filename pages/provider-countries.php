@@ -31,8 +31,8 @@ require __DIR__ . '/common/layout-begin.php';
         <tbody><tr><td colspan="3" class="text-center">Loading...</td></tr></tbody>
     </table>
     <div class="justify-between flex mt-7">
-        <div id="table-count" aria-live="polite"></div>
-        <nav aria-label="Table pagination">
+        <div id="table-count"></div>
+        <nav>
             <ul id="table-pagination" class="flex"></ul>
         </nav>
     </div>
