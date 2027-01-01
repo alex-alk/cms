@@ -2,3 +2,6 @@
 .bg {
   background-color: var(--bg);
 }
+.bg-gray-200 {
+  background-color: oklch(92.8% 0.006 264.531);
+}

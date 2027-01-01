@@ -2,6 +2,10 @@
 .w {
   width: calc(var(--w) * var(--spacing));
 }
+.w-8 {
+  width: calc(8 * var(--spacing));
+}
+
 .w-auto {
   width: auto;
 }
@@ -10,9 +14,22 @@
 .max-w-xs{
   max-width: 20rem;
 }
+.max-w {
+  max-width: calc(var(--max-w) * var(--spacing));
+}
+.max-w-full {
+  max-width: 100%;
+}
 
+/* height */
 .h {
   height: calc(var(--h) * var(--spacing));
+}
+.h-px {
+  height: 1px;
+}
+.h-8 {
+  height: calc(8 * var(--spacing));
 }
 .h-full {
   height: 100%;
@@ -20,12 +37,8 @@
 .h-auto {
   height: auto;
 }
-.max-w {
-  max-width: calc(var(--max-w) * var(--spacing));
-}
-.max-w-full {
-  max-width: 100%;
-}
+
+
 .min-h {
   min-height: calc(var(--min-h) * var(--spacing));
 }

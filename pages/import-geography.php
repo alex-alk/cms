@@ -6,27 +6,47 @@ $breadcrumbs = ['Geography', 'Countries', 'Import countries'];
 require 'common/layout-begin.php'; ?>
 
 <div class="flex items-center mb-6 card px-10">
-    <div class="flex items-center tracking-wide" :class="[
-        step.completed ? 'text-[#0acf97]' :
-          (step.active ? 'text-(--color-primary)' : 'text-gray-400')
-      ]">
-        <span :class="[
-          step.completed ? 'bg-[#0acf97]/10' :
-            (step.active ? 'border-(--color-primary) shadow-[0_0_10px_rgba(114,124,245,0.2)]' : 'border-gray-200')
-        ]" class="flex items-center justify-center w-8 h-8 border-2 rounded-full font-bold mr-2 ">
-            <i v-if="step.completed" class="fa-solid fa-check text-sm"></i>
-            <span v-else>
-                1
-            </span>
+
+    <div class="flex items-center color-primary" id="step1-indicator">
+        <span class="border shadow-[0_0_10px_rgba(114,124,245,0.2)] flex items-center justify-center w-8 h-8 border-2 rounded-full font-bold mr-2">
+            <span id="step1-indicator-text">1</span>
         </span>
-        <span class="font-bold uppercase text-xs tracking-wider">Pas</span>
+        <span class="font-bold uppercase text-xs tracking-wider">Data source</span>
     </div>
-    <div v-if="index + 1 !== 4" class="flex-1 h-px mx-6" :class="[step.completed ? 'bg-[#0acf97]' : 'bg-gray-200']">
+    <div class="flex-1 h-px mx-6 bg-gray-200" id="step1-line">
     </div>
+
+    <div class="flex items-center text-gray-400" id="step2-indicator">
+        <span class="border shadow-[0_0_10px_rgba(114,124,245,0.2)] flex items-center justify-center w-8 h-8 border-2 rounded-full font-bold mr-2"
+            style="----border-color:var(--color-primary)">
+            <span id="step2-indicator-text">2</span>
+        </span>
+        <span class="font-bold uppercase text-xs tracking-wider">Fetch data</span>
+    </div>
+    <div class="flex-1 h-px mx-6 bg-gray-200" id="step2-line">
+    </div>
+
+    <div class="flex items-center text-gray-400" id="step3-indicator">
+        <span class="border shadow-[0_0_10px_rgba(114,124,245,0.2)] flex items-center justify-center w-8 h-8 border-2 rounded-full font-bold mr-2"
+            style="----border-color:var(--color-primary)">
+            <span id="step3-indicator-text">3</span>
+        </span>
+        <span class="font-bold uppercase text-xs tracking-wider">Save</span>
+    </div>
+    <div class="flex-1 h-px mx-6 bg-gray-200" id="step3-line">
+    </div>
+
+    <div class="flex items-center text-gray-400" id="step4-indicator">
+        <span class="border shadow-[0_0_10px_rgba(114,124,245,0.2)] flex items-center justify-center w-8 h-8 border-2 rounded-full font-bold mr-2"
+            style="----border-color:var(--color-primary)">
+            <span id="step4-indicator-text">4</span>
+        </span>
+        <span class="font-bold uppercase text-xs tracking-wider">Finish</span>
+    </div>
+
 </div>
 
-
-<div class="card">
+<div class="card px-10">
     <div id=step1>
         <h4 class="card-title">Data provider configuration</h4>
         <hr>
@@ -40,10 +60,8 @@ require 'common/layout-begin.php'; ?>
         </div>
 
         <div class="flex justify-end pt-4">
-            <button type="button" onclick="step1.classList.toggle('hidden'); step2.classList.toggle('hidden')"
-                class="btn btn-primary font-bold py-3 px-10 rounded flex items-center gap-2 uppercase text-xs tracking-widest">
-                Next step <i class="fa-solid fa-arrow-right"></i>
-            </button>
+            <button type="button" onclick="next()"
+                class="btn btn-primary tracking-widest uppercase px-10 py-3 text-xs font-bold">Next step <i class="fa-solid fa-arrow-right"></i></button>
         </div>
     </div>
 
@@ -54,13 +72,11 @@ require 'common/layout-begin.php'; ?>
                 style="--color: #727cf5; --w:20; --h:20; --bg:#727cf51a; --mb:6">
                 <i class="fa-solid fa-cloud-arrow-down"></i>
             </div>
-            <h3 class="text-xl font-bold text-gray-700 mb" style="--mb:2">Pregătit pentru Import</h3>
-            <p class="text-gray-500 mb text-sm max-w-xs mx-auto" style="--mb:8">Datele vor fi descărcate și stocate în tabelele de tranzit
-                pentru validare.</p>
+            <h3 class="text-xl font-bold text-gray-700 mb" style="--mb:2">Ready for Import</h3>
+            <p class="text-gray-500 mb text-sm max-w-xs mx-auto" style="--mb:8">Countries, Regions and Cities will be downloaded and saved into the database.</p>
             <button onclick="startImport()"
-                class="btn btn-primary text-white font-bold py px rounded shadow-lg shadow-blue-100 uppercase text-xs tracking-widest transition-all"
-                style="--py:3; --px: 10">
-                Lansează Importul <i class="fa-solid fa-play ml-2"></i>
+                class="btn btn-primary tracking-widest uppercase px-10 py-3 text-xs font-bold">
+                Launch the import <i class="fa-solid fa-play ml-2"></i>
             </button>
         </div>
     </div>
@@ -117,6 +133,7 @@ require 'common/layout-begin.php'; ?>
 
 <script>
 
+
 function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
@@ -129,36 +146,78 @@ const steps = [
     { p: 100, t: "Proces finalizat cu succes!" }
 ];
 
+const step1 = document.getElementById('step1');
+const step1_indicator = document.getElementById('step1-indicator');
+const step1_indicator_text = document.getElementById('step1-indicator-text');
+const step1_line = document.getElementById('step1-line');
+
+const step2 = document.getElementById('step2');
+const step2_indicator = document.getElementById('step2-indicator');
+const step2_indicator_text = document.getElementById('step2-indicator-text');
+const step2_line = document.getElementById('step2-line');
+
+const step3 = document.getElementById('step3');
+const step3_indicator = document.getElementById('step3-indicator');
+const step3_indicator_text = document.getElementById('step3-indicator-text');
+const step3_line = document.getElementById('step3-line');
+
+function next() {
+    step1.classList.toggle('hidden'); 
+    step2.classList.toggle('hidden');
+
+    step1_indicator.classList.remove('color-primary');
+    step1_indicator.classList.add('color-success');
+    step1_indicator_text.innerHTML= '<i class="fa-solid fa-check text-sm"></i>';
+    step1_line.classList.remove('bg-gray-200');
+    step1_line.classList.add('bg-success');
+
+    step2_indicator.classList.remove('text-gray-400');
+    step2_indicator.classList.add('color-primary');
+}
+
+
+
+
 const startImport = async () => {
     const loading = document.getElementById('import-loading');
     const success = document.getElementById('import-success');
-    const step2 = document.getElementById('step2');
+    
 
-    //const stepText = document.getElementById('current-step-text');
+    const stepText = document.getElementById('current-step-text');
     // const progressBar = document.getElementById('progress-bar');
     // const progressValue = document.getElementById('progress-value');
 
     loading.classList.toggle('hidden');
     step2.classList.toggle('hidden');
 
+    step2_indicator.classList.remove('color-primary');
+    step2_indicator.classList.add('color-success');
+    step2_indicator_text.innerHTML= '<i class="fa-solid fa-check text-sm"></i>';
+    step2_line.classList.remove('bg-gray-200');
+    step2_line.classList.add('bg-success');
+
+    step3_indicator.classList.remove('text-gray-400');
+    step3_indicator.classList.add('color-primary');
+
     // step 1
-    //stepText.textContent = "Conectare la touroperator...";
+    stepText.textContent = "Conectare la touroperator...";
+    await sleep(5000);
 
     // let isFinished = false;
     // const response = null;
     // const result = null;
 
-    response = await fetch('/import-geography', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            provider: 'amara',
-            csrf: "<?= csrf_token() ?>"
-        })
-    });
-    result = await response.json();
+    // response = await fetch('/import-geography', {
+    //     method: 'POST',
+    //     headers: {
+    //         'Content-Type': 'application/json'
+    //     },
+    //     body: JSON.stringify({
+    //         provider: 'amara',
+    //         csrf: "<?= csrf_token() ?>"
+    //     })
+    // });
+    // result = await response.json();
 
     //isFinished = true;
     
@@ -176,7 +235,7 @@ const startImport = async () => {
     //document.getElementById('session-id').textContent = sessionId;
 
     // for (const step of steps) {
-    //     const delay = Math.floor(Math.random() * 1000) + 1000;
+    //     const delay = Math.floor(Math.random() * 1000) + 100000;
 
     //     await sleep(delay);
 
@@ -184,6 +243,12 @@ const startImport = async () => {
     //     document.getElementById('progress-value').textContent = step.p;
     //     document.getElementById('current-step-text').textContent = step.t;
     // }
+
+    step3_indicator.classList.remove('color-primary');
+    step3_indicator.classList.add('color-success');
+    step3_indicator_text.innerHTML= '<i class="fa-solid fa-check text-sm"></i>';
+    step3_line.classList.remove('bg-gray-200');
+    step3_line.classList.add('bg-success');
 
     loading.classList.toggle('hidden');
     success.classList.toggle('hidden');

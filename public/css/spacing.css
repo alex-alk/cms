@@ -2,8 +2,31 @@
 .px {
   padding-inline: calc(var(--spacing) * var(--px));
 }
+.px-10 {
+  padding-inline: calc(var(--spacing) * 10);
+}
+ 
+.py-3 {
+  padding-block: calc(var(--spacing) * 3);
+}
 
 /* margin */
+.mb {
+  margin-bottom: calc(var(--mb, 0) * var(--spacing));
+}
+.mb-6 {
+  margin-bottom: calc(6 * var(--spacing));
+}
+.mx-6 {
+  margin-inline: calc(var(--spacing) * 6);
+}
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/*------------------------------------------------------*/
+
 .mt-7 {
   margin-top: calc(7 * var(--spacing));
 }
@@ -45,10 +68,7 @@
   margin-bottom: calc(var(--my, 0) * var(--spacing));
 }
 
-.mx-auto {
-  margin-left: auto;
-  margin-right: auto;
-}
+
 .p {
   padding: calc(var(--p) * var(--spacing));
 }
@@ -67,10 +87,6 @@
 }
 .pt {
   padding-top: calc(var(--pt) * var(--spacing));
-}
-.py {
-  padding-top: calc(var(--py, 0) * var(--spacing));
-  padding-bottom: calc(var(--py, 0) * var(--spacing));
 }
 
 @media (width >= 40rem) {

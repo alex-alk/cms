@@ -4,10 +4,20 @@
   --color-primary-hover: #6973e3;
   --color-secondary: #6c757d;
   --color-secondary-hover: #646c74;
+  --color-success: #0acf97;
   --color-danger: #fa5c7c;
   --color-danger-hover: #e75573;
 
   --body-color: #6c757d;
+}
+.color-primary {
+  color: var(--color-primary);
+}
+.bg-success {
+  background-color: var(--color-success);
+}
+.color-success {
+  color: var(--color-success);
 }
 
 @font-face {
