@@ -9,6 +9,14 @@
 .duration {
   transition-duration: calc(var(--duration) * 1ms);
 }
+.duration-700 {
+  transition-duration: calc(700 * 1ms);
+}
+
+/* transition-timing-function */
+.ease-out {
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
 
 /* animations */
 .animate-spin {

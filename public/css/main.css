@@ -5,6 +5,7 @@
   --color-secondary: #6c757d;
   --color-secondary-hover: #646c74;
   --color-success: #0acf97;
+  --color-success-10: #0acf971a;
   --color-danger: #fa5c7c;
   --color-danger-hover: #e75573;
 
@@ -15,6 +16,9 @@
 }
 .bg-success {
   background-color: var(--color-success);
+}
+.bg-success\/10 {
+  background-color: var(--color-success-10);
 }
 .color-success {
   color: var(--color-success);

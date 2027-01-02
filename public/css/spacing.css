@@ -11,8 +11,16 @@
 }
 
 /* margin */
+.m {
+  margin: calc(var(--m, 0) * var(--spacing));
+}
+
+/*--------------------mb-------------------------------*/
 .mb {
   margin-bottom: calc(var(--mb, 0) * var(--spacing));
+}
+.mb-2 {
+  margin-bottom: calc(2 * var(--spacing));
 }
 .mb-6 {
   margin-bottom: calc(6 * var(--spacing));
@@ -25,19 +33,36 @@
   margin-right: auto;
 }
 
-/*------------------------------------------------------*/
-
-.mt-7 {
-  margin-top: calc(7 * var(--spacing));
+/*-------------------------mr-----------------------------*/
+.mr {
+  margin-right: calc(var(--mr, 0) * var(--spacing));
 }
-
+.mr-1 {
+  margin-right: calc(1 * var(--spacing));
+}
 .mr-2 {
   margin-right: calc(2 * var(--spacing));
 }
 
+
+/*--------------------------mt----------------------------*/
+
 .mt {
   margin-top: calc(var(--mt, 0) * var(--spacing));
 }
+.mt-2 {
+  margin-top: calc(2 * var(--spacing));
+}
+.mt-7 {
+  margin-top: calc(7 * var(--spacing));
+}
+
+
+
+
+
+
+
 .mt-5 {
   margin-top: calc(5 * var(--spacing));
 }
@@ -52,16 +77,10 @@
   }
 }
 
-.m {
-  margin: calc(var(--m, 0) * var(--spacing));
-}
 
-.mb {
-  margin-bottom: calc(var(--mb, 0) * var(--spacing));
-}
-.mr {
-  margin-right: calc(var(--mr, 0) * var(--spacing));
-}
+
+
+
 
 .my {
   margin-top: calc(var(--my, 0) * var(--spacing));

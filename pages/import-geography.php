@@ -8,7 +8,7 @@ require 'common/layout-begin.php'; ?>
 <div class="flex items-center mb-6 card px-10">
 
     <div class="flex items-center color-primary" id="step1-indicator">
-        <span class="border shadow-[0_0_10px_rgba(114,124,245,0.2)] flex items-center justify-center w-8 h-8 border-2 rounded-full font-bold mr-2">
+        <span  id="step1-indicator-circle" class="border shadow-[0_0_10px_rgba(114,124,245,0.2)] flex items-center justify-center w-8 h-8 border-2 rounded-full font-bold mr-2">
             <span id="step1-indicator-text">1</span>
         </span>
         <span class="font-bold uppercase text-xs tracking-wider">Data source</span>
@@ -17,7 +17,7 @@ require 'common/layout-begin.php'; ?>
     </div>
 
     <div class="flex items-center text-gray-400" id="step2-indicator">
-        <span class="border shadow-[0_0_10px_rgba(114,124,245,0.2)] flex items-center justify-center w-8 h-8 border-2 rounded-full font-bold mr-2"
+        <span  id="step2-indicator-circle" class="border shadow-[0_0_10px_rgba(114,124,245,0.2)] flex items-center justify-center w-8 h-8 border-2 rounded-full font-bold mr-2"
             style="----border-color:var(--color-primary)">
             <span id="step2-indicator-text">2</span>
         </span>
@@ -27,17 +27,17 @@ require 'common/layout-begin.php'; ?>
     </div>
 
     <div class="flex items-center text-gray-400" id="step3-indicator">
-        <span class="border shadow-[0_0_10px_rgba(114,124,245,0.2)] flex items-center justify-center w-8 h-8 border-2 rounded-full font-bold mr-2"
+        <span  id="step3-indicator-circle" class="border shadow-[0_0_10px_rgba(114,124,245,0.2)] flex items-center justify-center w-8 h-8 border-2 rounded-full font-bold mr-2"
             style="----border-color:var(--color-primary)">
             <span id="step3-indicator-text">3</span>
         </span>
-        <span class="font-bold uppercase text-xs tracking-wider">Save</span>
+        <span class="font-bold uppercase text-xs tracking-wider">Download</span>
     </div>
     <div class="flex-1 h-px mx-6 bg-gray-200" id="step3-line">
     </div>
 
     <div class="flex items-center text-gray-400" id="step4-indicator">
-        <span class="border shadow-[0_0_10px_rgba(114,124,245,0.2)] flex items-center justify-center w-8 h-8 border-2 rounded-full font-bold mr-2"
+        <span  id="step4-indicator-circle" class="border shadow-[0_0_10px_rgba(114,124,245,0.2)] flex items-center justify-center w-8 h-8 border-2 rounded-full font-bold mr-2"
             style="----border-color:var(--color-primary)">
             <span id="step4-indicator-text">4</span>
         </span>
@@ -91,9 +91,9 @@ require 'common/layout-begin.php'; ?>
         </div>
 
         <div class="text-center">
-            <h2 class="text-xl font-bold text-gray-700 tracking-tight">Procesare Import</h2>
+            <h2 class="text-xl font-bold text-gray-700 tracking-tight mb-2">Procesare Import</h2>
             <p class="text-sm text-gray-400 mt-2 italic font-semibold h-5">
-                <i class="fa-solid fa-circle-notch fa-spin mr-1" id="current-step-text"></i> Descarcare date
+                <i class="fa-solid fa-circle-notch fa-spin mr-1"></i><span  id="current-step-text">Descarcare date</span>
             </p>
         </div>
 
@@ -103,7 +103,7 @@ require 'common/layout-begin.php'; ?>
                     style="width: 50%; --bg:#727cf5"></div>
             </div>
             <div class="flex justify-between items-center mt" style="--mt:3">
-                <span class="text font-black uppercase tracking-widest" style="--font-size:10px; color: #727cf5" id="progress-value">100% Completat</span>
+                <span class="text font-black uppercase tracking-widest" style="--font-size:10px; color: #727cf5" id="progress-value">0% Completed</span>
                 <span class="text font-bold text-gray-400 uppercase tracking-widest" style="--font-size:10px">Sesiune: #12345</span>
             </div>
         </div>
@@ -115,11 +115,10 @@ require 'common/layout-begin.php'; ?>
             style="--w:20; --h:20; --bg:#0acf971a; --color: #0acf97; --mb:6">
             <i class="fa-solid fa-check-double"></i>
         </div>
-        <h2 class="text-xl font-bold text-gray-700 mb" style="-mb:2">Import Finalizat!</h2>
+        <h2 class="text-xl font-bold text-gray-700 mb" style="-mb:2">Import Finished!</h2>
         <p class="text-gray-500 mb text-sm" style="--mb:8">Datele au fost încărcate în tabelele temporare și sunt gata de mapare.</p>
         <button @click="emit('next')"
-            class="btn btn-primary text-white font-bold py px rounded shadow-lg shadow-blue-100 uppercase text-xs tracking-widest transition-all"
-            style="--py:3; --px: 10">
+            class="btn btn-primary tracking-widest uppercase px-10 py-3 text-xs font-bold">
             Mergi la Bulk Management <i class="fa-solid fa-arrow-right ml-2"></i>
         </button>
     </div>
@@ -138,28 +137,39 @@ function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-const steps = [
-    { p: 15, t: "Stabilire conexiune securizată API..." },
-    { p: 30, t: "Descărcare pachete date (XML/JSON)..." },
-    { p: 75, t: "Sincronizare cu tabelele de tranzit..." },
-    { p: 90, t: "Verificare integritate legături ISO..." },
-    { p: 100, t: "Proces finalizat cu succes!" }
-];
+// const steps = [
+//     { p: 15, t: "Stabilire conexiune securizată API..." },
+//     { p: 30, t: "Descărcare pachete date (XML/JSON)..." },
+//     { p: 75, t: "Sincronizare cu tabelele de tranzit..." },
+//     { p: 90, t: "Verificare integritate legături ISO..." },
+//     { p: 100, t: "Proces finalizat cu succes!" }
+// ];
 
 const step1 = document.getElementById('step1');
 const step1_indicator = document.getElementById('step1-indicator');
+const step1_indicator_circle = document.getElementById('step1-indicator-circle');
 const step1_indicator_text = document.getElementById('step1-indicator-text');
 const step1_line = document.getElementById('step1-line');
 
 const step2 = document.getElementById('step2');
 const step2_indicator = document.getElementById('step2-indicator');
+const step2_indicator_circle = document.getElementById('step2-indicator-circle');
 const step2_indicator_text = document.getElementById('step2-indicator-text');
 const step2_line = document.getElementById('step2-line');
 
 const step3 = document.getElementById('step3');
 const step3_indicator = document.getElementById('step3-indicator');
+const step3_indicator_circle = document.getElementById('step3-indicator-circle');
 const step3_indicator_text = document.getElementById('step3-indicator-text');
 const step3_line = document.getElementById('step3-line');
+
+const step4_indicator = document.getElementById('step4-indicator');
+const step4_indicator_circle = document.getElementById('step4-indicator-circle');
+const step4_indicator_text = document.getElementById('step4-indicator-text');
+
+const progressBar = document.getElementById('progress-bar');
+const stepText = document.getElementById('current-step-text');
+const progressValue = document.getElementById('progress-value');
 
 function next() {
     step1.classList.toggle('hidden'); 
@@ -167,6 +177,8 @@ function next() {
 
     step1_indicator.classList.remove('color-primary');
     step1_indicator.classList.add('color-success');
+    step1_indicator_circle.classList.add('bg-success/10');
+
     step1_indicator_text.innerHTML= '<i class="fa-solid fa-check text-sm"></i>';
     step1_line.classList.remove('bg-gray-200');
     step1_line.classList.add('bg-success');
@@ -175,23 +187,16 @@ function next() {
     step2_indicator.classList.add('color-primary');
 }
 
-
-
-
 const startImport = async () => {
     const loading = document.getElementById('import-loading');
     const success = document.getElementById('import-success');
     
-
-    const stepText = document.getElementById('current-step-text');
-    // const progressBar = document.getElementById('progress-bar');
-    // const progressValue = document.getElementById('progress-value');
-
     loading.classList.toggle('hidden');
     step2.classList.toggle('hidden');
 
     step2_indicator.classList.remove('color-primary');
     step2_indicator.classList.add('color-success');
+    step2_indicator_circle.classList.add('bg-success/10');
     step2_indicator_text.innerHTML= '<i class="fa-solid fa-check text-sm"></i>';
     step2_line.classList.remove('bg-gray-200');
     step2_line.classList.add('bg-success');
@@ -199,9 +204,19 @@ const startImport = async () => {
     step3_indicator.classList.remove('text-gray-400');
     step3_indicator.classList.add('color-primary');
 
-    // step 1
+
     stepText.textContent = "Conectare la touroperator...";
-    await sleep(5000);
+    progressBar.style.width = `${80}%`;
+    progressValue.textContent = `${80}% Completed`;
+
+    for (let i = 0; i <= 100; i = i + 20) {
+        stepText.textContent = "Conectare la touroperator... " + i;
+        progressBar.style.width = `${i}%`;
+        progressValue.textContent = `${i}% Completed`;
+        await sleep(1000);
+    }
+
+
 
     // let isFinished = false;
     // const response = null;
@@ -246,9 +261,15 @@ const startImport = async () => {
 
     step3_indicator.classList.remove('color-primary');
     step3_indicator.classList.add('color-success');
+    step3_indicator_circle.classList.add('bg-success/10');
     step3_indicator_text.innerHTML= '<i class="fa-solid fa-check text-sm"></i>';
     step3_line.classList.remove('bg-gray-200');
     step3_line.classList.add('bg-success');
+
+    step4_indicator.classList.remove('text-gray-400');
+    step4_indicator.classList.add('color-success');
+    step4_indicator_circle.classList.add('bg-success/10');
+    step4_indicator_text.innerHTML= '<i class="fa-solid fa-check text-sm"></i>';
 
     loading.classList.toggle('hidden');
     success.classList.toggle('hidden');
