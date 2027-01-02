@@ -79,12 +79,12 @@ function createTable(table) {
             const button = document.createElement('button');
             button.type = 'button';
             button.disabled = disabled;
-            button.setAttribute('aria-label', label);
-            if (active) button.setAttribute('aria-current', 'page');
+
+            if (active) button.className = 'active';
+
             if (icon) {
                 const symbol = document.createElement('i');
                 symbol.className = 'fa-solid ' + icon;
-                symbol.setAttribute('aria-hidden', 'true');
                 button.appendChild(symbol);
             } else {
                 button.textContent = target;

@@ -49,3 +49,19 @@
 .background {
   background-color: rgb(245, 246, 248);
 }
+
+#table-pagination button {
+  padding: 0.6rem 0.7rem;
+  background: white;
+  border: 1px solid #e5e8eb;
+  cursor: pointer;
+}
+#table-pagination button[class="active"] {
+  color: white;
+  background: #727cf5;
+  border-color: #727cf5;
+}
+#table-pagination button:disabled {
+  color: #aab1b8;
+  cursor: default;
+}

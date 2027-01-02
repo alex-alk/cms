@@ -222,17 +222,17 @@ const startImport = async () => {
     // const response = null;
     // const result = null;
 
-    // response = await fetch('/import-geography', {
-    //     method: 'POST',
-    //     headers: {
-    //         'Content-Type': 'application/json'
-    //     },
-    //     body: JSON.stringify({
-    //         provider: 'amara',
-    //         csrf: "<?= csrf_token() ?>"
-    //     })
-    // });
-    // result = await response.json();
+    response = await fetch('/import-geography', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            provider: 'amara',
+            csrf: "<?= csrf_token() ?>"
+        })
+    });
+    result = await response.json();
 
     //isFinished = true;
     

@@ -9,9 +9,8 @@ require __DIR__ . '/common/layout-begin.php';
 <div class="card">
     <div class="flex items-center justify-between">
         <form>
-            <input type="search" id="search" class="input w" style="--w:49.5" placeholder="Search...">
+            <input type="search" id="search" class="input" placeholder="Search...">
         </form>
-
         <div class="flex items-center">
             <select id="page-size" class="select mr-2">
                 <option value="2">2</option>
@@ -20,8 +19,7 @@ require __DIR__ . '/common/layout-begin.php';
                 <option value="50">50</option>
                 <option value="100">100</option>
             </select>
-            <label for="page-size">
-                items per page
+            <label for="page-size">items per page
             </label>
         </div>
     </div>
@@ -56,21 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <style>
-    #table-pagination button {
-        padding: 0.6rem 0.7rem;
-        background: white;
-        border: 1px solid #e5e8eb;
-        cursor: pointer;
-    }
-    #table-pagination button[aria-current="page"] {
-        color: white;
-        background: #727cf5;
-        border-color: #727cf5;
-    }
-    #table-pagination button:disabled {
-        color: #aab1b8;
-        cursor: default;
-    }
+
 </style>
 
 <?php require __DIR__ . '/common/layout-end.php'; ?>
