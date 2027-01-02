@@ -22,12 +22,12 @@ function provider_countries_data(): void
         $where = '';
         $params = [];
         if ($search !== '') {
-            $where = ' WHERE name LIKE :name OR iso2 LIKE :iso2 OR CAST(provider_id AS CHAR) LIKE :provider';
+            $where = ' WHERE p.name LIKE :name OR p.iso2 LIKE :iso2 OR CAST(p.provider_id AS CHAR) LIKE :provider';
             $pattern = '%' . $search . '%';
             $params = ['name' => $pattern, 'iso2' => $pattern, 'provider' => $pattern];
         }
 
-        $count = $pdo->prepare('SELECT COUNT(*) FROM provider_countries' . $where);
+        $count = $pdo->prepare('SELECT COUNT(*) FROM provider_countries p' . $where);
         $count->execute($params);
         $total = (int) $count->fetchColumn();
         $pageCount = max(1, (int) ceil($total / $page_size));
@@ -35,9 +35,10 @@ function provider_countries_data(): void
         $offset = ($page - 1) * $page_size;
 
         $stmt = $pdo->prepare('
-            SELECT provider_id, name, iso2
-            FROM provider_countries' . $where . '
-            ORDER BY provider_id, name, id
+            SELECT p.provider_id, p.name, p.iso2, m.name AS master_country_name
+            FROM provider_countries p
+            LEFT JOIN master_countries m ON m.id = p.master_country_id' . $where . '
+            ORDER BY p.provider_id, p.name, p.id
             LIMIT :limit OFFSET :offset
         ');
         foreach ($params as $key => $value) {

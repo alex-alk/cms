@@ -26,9 +26,9 @@ require __DIR__ . '/common/layout-begin.php';
     </div>
     <table class="table mt-5" id="table">
         <thead>
-            <tr><th>Provider</th><th>Name</th><th>Country code</th></tr>
+            <tr><th>Provider</th><th>Name</th><th>Country code</th><th>Master country</th></tr>
         </thead>
-        <tbody><tr><td colspan="3" class="text-center">Loading...</td></tr></tbody>
+        <tbody><tr><td colspan="4" class="text-center">Loading...</td></tr></tbody>
     </table>
     <div class="justify-between flex mt-7">
         <div id="table-count"></div>

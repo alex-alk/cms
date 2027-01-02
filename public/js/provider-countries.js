@@ -10,7 +10,7 @@ let searchTimer;
 function showTableMessage(message) {
     const row = document.createElement('tr');
     const cell = document.createElement('td');
-    cell.colSpan = 3;
+    cell.colSpan = 4;
     cell.textContent = message;
     row.appendChild(cell);
     tableBody.replaceChildren(row);
@@ -21,9 +21,9 @@ function renderCountries(result) {
     const rows = document.createDocumentFragment();
     for (const country of result.countries) {
         const row = document.createElement('tr');
-        for (const value of [country.provider_id, country.name, country.iso2]) {
+        for (const value of [country.provider_id, country.name, country.iso2, country.master_country_name]) {
             const cell = document.createElement('td');
-            cell.textContent = value ?? '';
+            cell.textContent = value ?? '—';
             row.appendChild(cell);
         }
         rows.appendChild(row);
